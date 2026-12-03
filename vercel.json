@@ -3,7 +3,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/alta", "destination": "https://nuki-fede.vercel.app/alta" }
+    { "source": "/alta",
+      "destination": "https://nuki-fede.vercel.app/alta"
+    },
+    { "source": "/lista-precios/:rubro.pdf",
+      "destination": "/api/lista-precios?rubro=:rubro"
+    }
   ],
   "redirects": [
     { "source": "/(.*)",
@@ -74,5 +79,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/lista-precios.js": {
+      "includeFiles": "productos-data.js"
+    }
+  }
 }

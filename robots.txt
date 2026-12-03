@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /checkout
+Disallow: /listas
+Disallow: /api/
 Sitemap: https://quimicacolor.com.ar/sitemap.xml
