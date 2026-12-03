@@ -4,7 +4,8 @@
 //
 // Entrada: { rubro, grupos:[{ titulo, items:[producto] }], fecha }.
 // Cada producto va en un renglón: muestra de color, nombre, código, Colour
-// Index, precios por kilo a 1 / 5 / 10 kg y, si es destacado, su etiqueta.
+// Index, precios por kilo a 1 / 5 / 10 kg (o uno solo si el rubro no tiene
+// escala por cantidad) y, si es destacado, su etiqueta.
 
 const LOGO = require("./logo-pdf");
 const { precioKg, colourIndex, MUESTRAS } = require("./catalogo");
@@ -60,14 +61,17 @@ const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return `${num(((n >
 const col = (arr) => arr.map(num).join(" ");
 const usd = (v) => (v == null ? "Consultar" : v.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 
-/** Precios por kilo de un producto en las tres columnas. */
-function preciosDe(p) {
-  if (p.stock === "nostock") return ["Sin stock", "", ""];
+/** Precios por kilo de un producto: tres columnas (1 / 5 / 10 kg) o una sola si no hay escala. */
+function preciosDe(p, escala) {
+  if (p.stock === "nostock") return escala ? ["Sin stock", "", ""] : ["Sin stock"];
   if (p.precio == null) {
-    // Sin precio base: si hay un precio manual para algún tamaño, va en la última columna.
+    // Sin precio base: si hay un precio manual para algún tamaño, va con el tamaño entre paréntesis.
     const tam = [25, 20, 10, 5, 4].find((k) => p["precio" + k] != null);
-    return tam ? ["Consultar", "", `${usd(p["precio" + tam])} (${tam} kg)`] : ["Consultar", "", ""];
+    const especial = tam ? `${usd(p["precio" + tam])} (${tam} kg)` : "";
+    if (!escala) return [especial || "Consultar"];
+    return tam ? ["Consultar", "", especial] : ["Consultar", "", ""];
   }
+  if (!escala) return [usd(p.precio)];
   return [usd(precioKg(p, 1)), usd(precioKg(p, 5)), usd(precioKg(p, 10))];
 }
 
@@ -81,15 +85,17 @@ function armarPdf({ rubro, grupos, fecha }) {
   const etiquetaDe = (id) => ({ primario: "PRIMARIO", secundario: "SECUNDARIO", base: "BASE" })[id] || nombreGrupo(id).toUpperCase();
 
   // Columnas: muestra | producto | código | C.I. | 1 kg | 5 kg | 10 kg+ | etiqueta
+  // (con escala === false, una sola columna de precio: USD / kg)
+  const escala = rubro.escala !== false;
   const conEtiqueta = Object.keys(destacados).length > 0;
   const cols = [
     { titulo: "", ancho: 22 },
     { titulo: "Producto", ancho: 112 },
     { titulo: "Código", ancho: 70 },
     { titulo: "C.I.", ancho: 72 },
-    { titulo: "1 kg", ancho: 56, der: true },
-    { titulo: "5 kg", ancho: 56, der: true },
-    { titulo: "10 kg o más", ancho: 68, der: true },
+    ...(escala
+      ? [{ titulo: "1 kg", ancho: 56, der: true }, { titulo: "5 kg", ancho: 56, der: true }, { titulo: "10 kg o más", ancho: 68, der: true }]
+      : [{ titulo: "USD / kg", ancho: 84, der: true }]),
   ];
   if (conEtiqueta) cols.push({ titulo: "", ancho: 60 });
   const suma = cols.reduce((s, c) => s + c.ancho, 0);
@@ -128,7 +134,9 @@ function armarPdf({ rubro, grupos, fecha }) {
     y -= 18;
 
     actual += `${GRIS} rg\n`;
-    for (const l of partir("Precios en dólares (USD) por kilo, más IVA. Se facturan al dólar oficial vendedor del día de pago. Descuento del 5 % desde 5 kg y del 10 % desde 10 kg del mismo producto, salvo precio especial indicado.", util, 9)) { actual += texto(MARGEN, y, l, 9); y -= 12; }
+    const leyenda = "Precios en dólares (USD) por kilo, más IVA (Factura A). Se facturan al dólar oficial vendedor del día de pago."
+      + (escala ? " Descuento del 5 % desde 5 kg y del 10 % desde 10 kg del mismo producto, salvo precio especial indicado." : "");
+    for (const l of partir(leyenda, util, 9)) { actual += texto(MARGEN, y, l, 9); y -= 12; }
     if (rubro.intro) { y -= 3; for (const l of partir(rubro.intro, util, 9)) { actual += texto(MARGEN, y, l, 9); y -= 12; } }
     actual += "0 0 0 rg\n";
 
@@ -193,7 +201,7 @@ function armarPdf({ rubro, grupos, fecha }) {
 
       const { ci, conc } = colourIndex(p);
       const muestra = p.sku && MUESTRAS[p.sku];
-      const precios = preciosDe(p);
+      const precios = preciosDe(p, escala);
       const celdas = ["", p.nombre + (p.liquido ? " (líquido)" : ""), p.sku || "", ci + (conc ? " " + conc : ""), ...precios];
       if (conEtiqueta) celdas.push(dest ? etiquetaDe(dest.grupo) : "");
       let x = MARGEN;
@@ -222,6 +230,7 @@ function armarPdf({ rubro, grupos, fecha }) {
 
   // Notas finales.
   const notas = [
+    ...(rubro.minimo ? [`Pedido mínimo: ${rubro.minimo}.`] : []),
     "Envases: baldes de 1, 4, 5, 10 y 20 kg (dispersiones); bolsas y cajas (pigmentos y colorantes). Las cantidades son por producto.",
     "Envíos a todo el país por Andreani, con cotización al momento del pedido, o retiro sin cargo en Villa Martelli.",
     "Ficha técnica de cada producto en quimicacolor.com.ar/productos. Los precios pueden cambiar sin aviso; consultá antes de pedir.",

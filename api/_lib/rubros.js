@@ -6,6 +6,9 @@
 //
 //   categorias   qué categorías del catálogo entran (colorantes, dispersiones, pigmentos, aditivos)
 //   subcategorias (opcional) si se quiere afinar dentro de una categoría
+//   soloConPrecio (opcional) true: no entran los productos sin precio cargado ("Consultar")
+//   escala       (opcional) false: sin descuento por cantidad; una sola columna de precio por kilo
+//   minimo       (opcional) texto del pedido mínimo, va en las notas del pie
 //   destacados   por SKU: { grupo, orden }. El grupo define el color de la
 //                etiqueta y el cuadro "Para arrancar" de la primera hoja.
 //   grupos       los grupos de destacados, en el orden en que se muestran.
@@ -22,6 +25,9 @@ const RUBROS = [
     nombre: "Pintura acrílica y artística",
     descripcion: "Dispersiones de pigmento y aditivos para fabricar pintura acrílica, látex y artística.",
     categorias: ["dispersiones", "aditivos"],
+    soloConPrecio: true,
+    escala: false,
+    minimo: "4 kg por producto",
     intro: "Las dispersiones son pastas pigmentarias concentradas listas para entonar bases acrílicas, látex y pinturas artísticas. Se dosifican sobre la base ya formulada y se mezclan en frío.",
     grupos: [
       { id: "primario", nombre: "Colores primarios", detalle: "Con estos tres se arma toda la carta.", color: [0.85, 0.15, 0.12] },

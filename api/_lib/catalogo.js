@@ -56,6 +56,8 @@ function colourIndex(p) {
   return { ci, conc: conc ? conc + "%" : "" };
 }
 
+const tienePrecio = (p) => p.precio != null || [4, 5, 10, 20, 25].some((k) => p["precio" + k] != null);
+
 const ordenNatural = (a, b) => a.localeCompare(b, "es", { numeric: true, sensitivity: "base" });
 
 /** Los productos de un rubro, agrupados por categoría y familia, en el orden de la web. */
@@ -63,7 +65,7 @@ function productosDe(rubro) {
   const todos = cargar();
   const grupos = [];
   for (const cat of rubro.categorias) {
-    const deCat = todos.filter((p) => p.categoria === cat && (!rubro.subcategorias || rubro.subcategorias.includes(p.subcategoria)));
+    const deCat = todos.filter((p) => p.categoria === cat && (!rubro.subcategorias || rubro.subcategorias.includes(p.subcategoria)) && (!rubro.soloConPrecio || tienePrecio(p)));
     const orden = SUB_ORDER[cat] || [];
     const subs = [...new Set(deCat.map((p) => p.subcategoria))].sort((a, b) => {
       const ia = orden.indexOf(a), ib = orden.indexOf(b);
