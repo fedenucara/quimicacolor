@@ -602,33 +602,35 @@
 
   // ── RENDERIZADO ────────────────────────────────────────────────
   function fmt(n) { return 'USD ' + Number(n).toLocaleString('en-US'); }
+  // El carrito sale del navegador (localStorage): todo texto se escapa antes de ponerlo en la página.
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
   function renderOrder() {
     aplicarReglaFactura();
     const el = document.getElementById('orderItems');
     el.innerHTML = carrito.map(item => {
       const thumb = item.imagen
-        ? `<img class="order-item-img" src="${item.imagen}" alt="${item.nombre}" onerror="this.style.display='none'">`
+        ? `<img class="order-item-img" src="${esc(item.imagen)}" alt="${esc(item.nombre)}" onerror="this.style.display='none'">`
         : `<div class="order-item-thumb">📦</div>`;
       const precioTotal = item.precio != null ? item.precio * item.cantidad : null;
       const precioHTML = precioTotal != null
         ? `<div class="order-item-price">
-            ${item.variante ? `<span style="font-size:12px;font-weight:600;color:var(--gray-500);margin-right:6px;">${item.variante}</span>` : ''}
+            ${item.variante ? `<span style="font-size:12px;font-weight:600;color:var(--gray-500);margin-right:6px;">${esc(item.variante)}</span>` : ''}
             ${fmt(precioTotal)}
             ${item.cantidad > 1 ? `<span style="font-size:11px;font-weight:500;color:var(--gray-500);"> (${item.cantidad} × ${fmt(item.precio)})</span>` : ''}
            </div>`
-        : `<div class="order-item-price-na">${item.variante ? item.variante + ' — ' : ''}Precio a consultar</div>`;
+        : `<div class="order-item-price-na">${item.variante ? esc(item.variante) + ' — ' : ''}Precio a consultar</div>`;
       return `<div class="order-item">
         ${thumb}
         <div class="order-item-info">
-          <div class="order-item-name">${item.nombre}</div>
-          <div class="order-item-cat">${item.subcategoria}</div>
+          <div class="order-item-name">${esc(item.nombre)}</div>
+          <div class="order-item-cat">${esc(item.subcategoria)}</div>
           ${precioHTML}
           <div class="qty-row">
-            <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
-            <span class="qty-num">${item.cantidad}</span>
-            <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
-            <button class="item-del" onclick="removeItem('${item.id}')" title="Eliminar">🗑</button>
+            <button class="qty-btn" onclick="changeQty('${esc(item.id)}',-1)">−</button>
+            <span class="qty-num">${Number(item.cantidad) || 1}</span>
+            <button class="qty-btn" onclick="changeQty('${esc(item.id)}',1)">+</button>
+            <button class="item-del" onclick="removeItem('${esc(item.id)}')" title="Eliminar">🗑</button>
           </div>
         </div>
       </div>`;

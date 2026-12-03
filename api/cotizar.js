@@ -15,6 +15,32 @@ const ENVASES = {
   liquido:    { 1: [10, 10, 26, 1100], 5: [20, 14, 32, 5300], 20: [35, 35, 40, 21000] },
 };
 
+// Límites (revisión de seguridad, 03/12/2026): la dirección es pública y cada consulta gasta la cuenta de Andreani.
+const MAX_RENGLONES = 30;      // productos distintos en un carrito
+const MAX_CANTIDAD = 200;      // unidades de un mismo producto
+const MAX_VALOR = 500000000;   // valor declarado, en pesos
+const POR_IP_POR_MINUTO = 20;
+const TOTAL_POR_MINUTO = 150;
+const CACHE_MINUTOS = 10;
+
+/** Un error que se le puede mostrar tal cual al que está comprando. Lo demás va al log y sale un mensaje general. */
+class ErrorDeDatos extends Error {}
+
+// Memoria de la función: dura mientras Vercel la mantenga despierta. No es exacta entre varias copias, pero frena al que insiste.
+const cotizadas = new Map(); // clave del pedido → { vence, salida }
+const pedidos = new Map();   // ip → [momentos]
+let recientes = [];
+
+function dentroDelLimite(ip) {
+  const ahora = Date.now(), hace = ahora - 60000;
+  recientes = recientes.filter((t) => t > hace);
+  const mios = (pedidos.get(ip) || []).filter((t) => t > hace);
+  if (mios.length >= POR_IP_POR_MINUTO || recientes.length >= TOTAL_POR_MINUTO) { pedidos.set(ip, mios); return false; }
+  mios.push(ahora); pedidos.set(ip, mios); recientes.push(ahora);
+  if (pedidos.size > 5000) for (const [k, v] of pedidos) if (!v.some((t) => t > hace)) pedidos.delete(k);
+  return true;
+}
+
 let sesion = null; // { token, vence }
 
 async function login(credencial) {
@@ -43,9 +69,12 @@ function normalizarModo(nombre) {
 function bultosDe(items) {
   const bultos = [];
   const faltan = [];
+  if (items.length > MAX_RENGLONES) throw new ErrorDeDatos("Son demasiados productos para cotizar juntos. Escribinos y te pasamos el envío.");
   for (const it of items) {
-    const kg = Number(it.kg), cantidad = Math.max(1, Math.trunc(Number(it.cantidad) || 1));
-    const tipo = ENVASES[it.tipo] ? it.tipo : "polvo";
+    if (!it || typeof it !== "object") continue;
+    const kg = Number(it.kg), cantidad = Math.trunc(Number(it.cantidad) || 1);
+    if (!Number.isFinite(kg) || !(cantidad >= 1 && cantidad <= MAX_CANTIDAD)) throw new ErrorDeDatos("Revisá las cantidades: para pedidos muy grandes escribinos y te pasamos el envío.");
+    const tipo = Object.prototype.hasOwnProperty.call(ENVASES, it.tipo) ? it.tipo : "polvo";
     const e = ENVASES[tipo][kg];
     if (!e) { faltan.push(`${kg} kg (${tipo})`); continue; }
     bultos.push({ kg, tipo, cantidad, largo: e[0], ancho: e[1], alto: e[2], gramos: e[3] });
@@ -59,11 +88,17 @@ async function cotizar({ cp, items, valor }) {
   const cpOrigen = (process.env.ANDREANI_CP_ORIGEN || "").replace(/\D/g, "").slice(0, 4) || CP_ORIGEN_DEFECTO;
   const sucursalOrigen = (process.env.ANDREANI_SUCURSAL_ORIGEN || "").trim();
   const destino = String(cp || "").replace(/\D/g, "").slice(0, 4);
-  if (destino.length !== 4) throw new Error("El código postal tiene que tener 4 números.");
+  if (destino.length !== 4) throw new ErrorDeDatos("El código postal tiene que tener 4 números.");
   const { bultos, faltan } = bultosDe(Array.isArray(items) ? items : []);
-  if (bultos.length === 0) throw new Error(faltan.length ? `Sin medidas para: ${faltan.join(", ")}.` : "No hay nada para cotizar.");
+  if (bultos.length === 0) throw new ErrorDeDatos(faltan.length ? `Sin medidas para: ${faltan.slice(0, 5).join(", ")}.` : "No hay nada para cotizar.");
   const unidades = bultos.reduce((s, b) => s + b.cantidad, 0) || 1;
-  const precioUnitario = Math.max(1, Math.round(Math.max(0, Number(valor) || 0) / unidades));
+  const declarado = Number(valor) || 0;
+  if (!Number.isFinite(declarado) || declarado < 0 || declarado > MAX_VALOR) throw new ErrorDeDatos("Revisá el valor del pedido.");
+  const precioUnitario = Math.max(1, Math.round(declarado / unidades));
+  // La misma consulta en los últimos minutos no vuelve a Andreani.
+  const clave = JSON.stringify([destino, precioUnitario, bultos.map((b) => [b.tipo, b.kg, b.cantidad])]);
+  const guardada = cotizadas.get(clave);
+  if (guardada && guardada.vence > Date.now()) return guardada.salida;
 
   const pedir = async (token) => fetch(`${BASE_PYME}/api/v1/Pyme/rates`, {
     method: "POST",
@@ -83,7 +118,9 @@ async function cotizar({ cp, items, valor }) {
   if (!r.ok) {
     let detalle = texto.slice(0, 300);
     try { const j = JSON.parse(texto); detalle = [j.message ?? j.error ?? j.title, ...(j.errors && typeof j.errors === "object" ? Object.values(j.errors).flat().map(String) : [])].filter(Boolean).join(" · ") || detalle; } catch {}
-    throw new Error(detalle || `Andreani respondió ${r.status}.`);
+    // El detalle crudo de Andreani queda en el log; al comprador le sirve una frase.
+    console.error(`[cotizar] Andreani ${r.status}: ${detalle}`);
+    throw new ErrorDeDatos(r.status >= 500 ? "Andreani no está respondiendo. Probá de nuevo en un rato." : "Andreani no pudo cotizar este envío. Revisá el código postal o escribinos.");
   }
   const j = texto ? JSON.parse(texto) : {};
   const rates = j?.response?.rates ?? [];
@@ -95,17 +132,30 @@ async function cotizar({ cp, items, valor }) {
     const tipo = modo.includes("sucursal") ? "S" : "D";
     opciones.push({ id: `AD-${tipo}-${modo.replace(/\s+/g, "_")}`, tipo, producto: code, nombre: tipo === "S" ? "Andreani a sucursal" : modo === "estandar" ? "Andreani a domicilio" : `Andreani ${code} (a domicilio)`, precio: Math.round(total) });
   }
-  if (opciones.length === 0) throw new Error("Andreani no cotizó este envío (puede ser por peso o tamaño).");
+  if (opciones.length === 0) throw new ErrorDeDatos("Andreani no cotizó este envío (puede ser por peso o tamaño).");
   opciones.sort((a, b) => a.precio - b.precio);
-  return { opciones, bultos, faltan, cpOrigen, cpDestino: destino };
+  const salida = { opciones, bultos, faltan, cpOrigen, cpDestino: destino };
+  if (cotizadas.size > 500) cotizadas.clear();
+  cotizadas.set(clave, { vence: Date.now() + CACHE_MINUTOS * 60000, salida });
+  return salida;
 }
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  if (req.method !== "POST" && req.method !== "GET") {
+    res.setHeader("Allow", "GET, POST");
+    return res.status(405).json({ ok: false, error: "Método no permitido." });
+  }
+  const ip = String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "sin-ip";
+  if (!dentroDelLimite(ip)) {
+    res.setHeader("Retry-After", "60");
+    return res.status(429).json({ ok: false, error: "Demasiadas consultas seguidas. Esperá un minuto y probá de nuevo." });
+  }
   try {
     let entrada;
     if (req.method === "POST") {
       entrada = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+      if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) throw new ErrorDeDatos("No hay nada para cotizar.");
     } else {
       // GET para probar a mano: /api/cotizar?cp=5000&kg=5&tipo=polvo&cantidad=2&valor=100000
       const q = req.query || {};
@@ -114,6 +164,8 @@ module.exports = async function handler(req, res) {
     const salida = await cotizar(entrada);
     res.status(200).json({ ok: true, ...salida });
   } catch (e) {
-    res.status(200).json({ ok: false, error: e?.message || "No se pudo cotizar." });
+    if (!(e instanceof ErrorDeDatos) && !(e instanceof SyntaxError)) console.error("[cotizar]", e);
+    // Se contesta 200 con ok:false, como siempre: el checkout muestra ese texto.
+    res.status(200).json({ ok: false, error: e instanceof ErrorDeDatos ? e.message : "No se pudo cotizar el envío. Probá de nuevo o escribinos." });
   }
-}
+};

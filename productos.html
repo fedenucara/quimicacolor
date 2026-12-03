@@ -1073,8 +1073,9 @@ document.addEventListener('keydown', e => {
 });
 
 // ── ADMIN MODE ────────────────────────────────────────────────────────────────
-const ADM_USER = 'admin';
-const ADM_PASS = 'quimicacolor2024';
+// El usuario y la contraseña del editor ya no están escritos acá (03/12/2026): sólo su huella (SHA-256).
+// El editor no puede cambiar nada en el sitio: guarda en este navegador o en un archivo de tu compu.
+const ADM_HUELLA = '51c26a05e9ede20998f515d36730412f92081582ef4d52ddc7e8e713ceb68005';
 const ADM_KEY  = 'qc_admin_ok';
 
 // IndexedDB: guarda el handle del archivo entre sesiones (sobrevive a F5)
@@ -1167,12 +1168,17 @@ function closeAdminLogin() {
   document.getElementById('adm-login').classList.remove('open');
 }
 
-function doAdminLogin(e) {
+async function admHuella(texto) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+async function doAdminLogin(e) {
   e.preventDefault();
   const u = document.getElementById('adm-user').value.trim();
   const p = document.getElementById('adm-pass').value;
   const err = document.getElementById('adm-err');
-  if (u === ADM_USER && p === ADM_PASS) {
+  if ((await admHuella(u + ':' + p)) === ADM_HUELLA) {
     sessionStorage.setItem(ADM_KEY, '1');
     closeAdminLogin();
     err.classList.remove('show');
