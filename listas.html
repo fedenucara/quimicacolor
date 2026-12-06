@@ -35,6 +35,7 @@
     .btn:active { transform: translateY(1px); }
     .aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
     .aviso.ver { opacity: 1; }
+    .seccion { margin-top: 34px; }
     .nota { margin-top: 26px; color: var(--gris); font-size: 13px; line-height: 1.5; }
   </style>
 </head>
@@ -48,18 +49,21 @@
     <h1>Listas de precios por rubro</h1>
     <p class="ayuda">Cada lista sale en PDF con membrete, con los precios de hoy del catálogo. Abrila para mirarla, o copiá el link y mandáselo al cliente: siempre va a ver la versión actualizada.</p>
     <div class="lista" id="lista"><p class="ayuda">Cargando…</p></div>
-    <p class="nota">Para sumar un rubro nuevo o cambiar los colores destacados, se edita <code>api/_lib/rubros.js</code> en la carpeta de la web.</p>
+    <h1 class="seccion">Catálogo técnico</h1>
+    <p class="ayuda">Hojas sin precios, para el formulador: muestra de color, Colour Index y datos técnicos de cada producto. Se arman con los mismos datos del catálogo.</p>
+    <div class="lista" id="catalogo"></div>
+    <p class="nota">Para sumar un rubro nuevo o cambiar los colores destacados, se edita <code>api/_lib/rubros.js</code> en la carpeta de la web; las hojas del catálogo técnico, en <code>api/_lib/hojas-catalogo.js</code>.</p>
   </main>
   <div class="aviso" id="aviso"></div>
   <script>
     const base = location.origin;
     const aviso = (t) => { const a = document.getElementById('aviso'); a.textContent = t; a.classList.add('ver'); setTimeout(() => a.classList.remove('ver'), 1800); };
     async function copiar(t) { try { await navigator.clipboard.writeText(t); aviso('Link copiado'); } catch { prompt('Copiá el link:', t); } }
-    fetch('/api/lista-precios?que=rubros').then(r => r.json()).then(({ rubros }) => {
-      const cont = document.getElementById('lista'); cont.innerHTML = '';
-      for (const r of rubros) {
-        const url = `${base}/lista-precios/${r.id}.pdf`;
-        const texto = `Hola! Te paso la lista de precios de Química Color (${r.nombre}): ${url}`;
+    const tarjetas = (cont, items, ruta, frase) => {
+      cont.innerHTML = '';
+      for (const r of items) {
+        const url = `${base}/${ruta}/${r.id}.pdf`;
+        const texto = `Hola! Te paso ${frase} de Química Color (${r.nombre}): ${url}`;
         const card = document.createElement('div'); card.className = 'card';
         card.innerHTML = `
           <h2>${r.nombre}</h2>
@@ -74,6 +78,10 @@
         cont.appendChild(card);
       }
       cont.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', () => copiar(b.dataset.copiar)));
+    };
+    fetch('/api/lista-precios?que=rubros').then(r => r.json()).then(({ rubros, hojas }) => {
+      tarjetas(document.getElementById('lista'), rubros, 'lista-precios', 'la lista de precios');
+      tarjetas(document.getElementById('catalogo'), hojas || [], 'catalogo', 'el catálogo técnico');
     }).catch(() => { document.getElementById('lista').innerHTML = '<p class="ayuda">No pude cargar los rubros. Probá recargar.</p>'; });
   </script>
 </body>

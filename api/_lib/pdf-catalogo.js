@@ -1,0 +1,149 @@
+// El catálogo técnico en PDF (sin precios), con el membrete de Química Color.
+// Las piezas comunes están en pdf-base.js; la lista de precios es pdf-lista.js.
+//
+// Entrada: { hoja, grupos:[{ titulo, items:[producto] }], fecha }.
+// Cada producto va en un renglón: muestra de color, nombre, código y las
+// columnas que pida la hoja (hojas-catalogo.js): Colour Index, nombre del
+// pigmento, concentración, bases o la grilla de aplicaciones con puntos.
+
+const { colourIndex, MUESTRAS } = require("./catalogo");
+const { APLICACIONES, MUESTRAS_PIGMENTOS, nombreCi, datosDe } = require("./datos-tecnicos");
+const { QC, LOGO, ANCHO, ALTO, MARGEN, FILA, PIE_ALTO, GRIS, AZUL, medir, texto, textoDer, entrar, partir, num, rgb, empaquetar } = require("./pdf-base");
+
+/** Colour Index y concentración de un producto: de la descripción (dispersiones) o de datos-tecnicos.js (pigmentos). */
+function tecnico(p) {
+  const d = colourIndex(p);
+  const extra = datosDe(p.sku);
+  const ci = d.ci || extra.ci || "";
+  const efecto = !ci && { Fluorescente: "Fluorescente", Perlado: "Perlado (efecto)", Fosforescente: "Fosforescente" }[p.subcategoria];
+  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, aplicaciones: extra.aplicaciones || {} };
+}
+
+const basesDe = (p) => (p.skuVsl ? "Acuosa · Vaselina" : "Acuosa");
+
+function armarCatalogo({ hoja, grupos, fecha }) {
+  const util = ANCHO - 2 * MARGEN;
+  const der = MARGEN + util;
+  const pide = (c) => hoja.columnas.includes(c);
+
+  const cols = [{ id: "muestra", titulo: "", ancho: 22 }, { id: "nombre", titulo: "Producto", ancho: 100 }, { id: "codigo", titulo: "Código", ancho: 70 }];
+  if (pide("ci")) cols.push({ id: "ci", titulo: "C.I.", ancho: 54 });
+  if (pide("pigmento")) cols.push({ id: "pigmento", titulo: "Pigmento", ancho: 106 });
+  if (pide("conc")) cols.push({ id: "conc", titulo: "Conc.", ancho: 42, der: true });
+  if (pide("bases")) cols.push({ id: "bases", titulo: "Bases", ancho: 96 });
+  if (pide("aplicaciones")) for (const a of APLICACIONES) cols.push({ id: "ap:" + a.id, titulo: a.titulo, ancho: 42, centro: true });
+  cols[1].ancho += util - cols.reduce((s, c) => s + c.ancho, 0);
+
+  const paginas = [];
+  let actual = "", y = 0;
+
+  const cabeceraTabla = () => {
+    actual += `0.12 0.12 0.12 rg ${num(MARGEN)} ${num(y - 6)} ${num(util)} ${FILA} re f 1 1 1 rg\n`;
+    let x = MARGEN;
+    for (const c of cols) {
+      if (c.titulo) {
+        const w = medir(c.titulo, 8.5, true);
+        actual += texto(c.der ? x + c.ancho - 6 - w : c.centro ? x + (c.ancho - w) / 2 : x + 6, y, c.titulo, 8.5, true);
+      }
+      x += c.ancho;
+    }
+    actual += "0 0 0 rg\n";
+    y -= FILA;
+  };
+
+  const membrete = () => {
+    const logoAlto = 46, logoAncho = (LOGO.ancho * logoAlto) / LOGO.alto;
+    const arriba = ALTO - MARGEN;
+    actual += `q ${num(logoAncho)} 0 0 ${num(logoAlto)} ${num(MARGEN)} ${num(arriba - logoAlto)} cm /Im1 Do Q\n`;
+    let yl = arriba - logoAlto - 13;
+    actual += `${GRIS} rg\n`;
+    for (const d of [QC.rubro, QC.lugar, `${QC.mail} · ${QC.web}`, `WhatsApp ${QC.whatsapp}`]) { actual += texto(MARGEN, yl, d, 8.5); yl -= 11; }
+    actual += "0 0 0 rg\n";
+
+    let yd = arriba - 18;
+    actual += textoDer(der, yd, "Catálogo técnico", 20, true); yd -= 17;
+    actual += `${AZUL} rg\n` + textoDer(der, yd, hoja.nombre, 12, true) + "0 0 0 rg\n"; yd -= 15;
+    actual += `${GRIS} rg\n` + textoDer(der, yd, `Edición ${fecha}`, 9.5) + "0 0 0 rg\n"; yd -= 12;
+
+    y = Math.min(yl, yd) - 4;
+    actual += `${AZUL} RG 1.5 w ${num(MARGEN)} ${num(y)} m ${num(der)} ${num(y)} l S\n`;
+    y -= 18;
+    if (hoja.intro) {
+      actual += `${GRIS} rg\n`;
+      for (const l of partir(hoja.intro, util, 9)) { actual += texto(MARGEN, y, l, 9); y -= 12; }
+      actual += "0 0 0 rg\n";
+    }
+    y -= 8;
+  };
+
+  const nuevaPagina = (primera) => {
+    if (actual) paginas.push(actual);
+    actual = "";
+    y = ALTO - MARGEN - 10;
+    if (primera) membrete();
+    else {
+      actual += `${GRIS} rg\n` + texto(MARGEN, y, `Catálogo técnico · ${hoja.nombre} (sigue)`, 9.5) + textoDer(der, y, `Edición ${fecha}`, 9.5) + "0 0 0 rg\n";
+      y -= 22;
+    }
+    cabeceraTabla();
+  };
+
+  nuevaPagina(true);
+
+  for (const grupo of grupos) {
+    if (grupo.items.length === 0) continue;
+    if (y < MARGEN + PIE_ALTO + FILA * 3) nuevaPagina(false);
+    y -= 4;
+    const titulo = (hoja.titulos || {})[grupo.items[0].subcategoria] || grupo.titulo;
+    actual += `${AZUL} rg\n` + texto(MARGEN + 6, y, titulo, 10, true) + "0 0 0 rg\n";
+    actual += `0.75 0.75 0.75 RG 0.5 w ${num(MARGEN)} ${num(y - 5)} m ${num(der)} ${num(y - 5)} l S\n`;
+    y -= FILA;
+
+    grupo.items.forEach((p, i) => {
+      if (y < MARGEN + PIE_ALTO + 6) nuevaPagina(false);
+      if (i % 2 === 1) actual += `0.955 0.955 0.955 rg ${num(MARGEN)} ${num(y - 6)} ${num(util)} ${FILA} re f 0 0 0 rg\n`;
+      const t = tecnico(p);
+      const muestra = p.sku && (MUESTRAS[p.sku] || MUESTRAS_PIGMENTOS[p.sku]);
+      let x = MARGEN;
+      for (const c of cols) {
+        if (c.id === "muestra") {
+          // La muestra ocupa toda la celda, como en los catálogos de pigmentos.
+          if (muestra) actual += `${rgb(muestra)} rg 0.6 0.6 0.6 RG 0.4 w ${num(x + 3)} ${num(y - 5)} ${num(c.ancho - 6)} ${FILA - 2} re B 0 0 0 rg\n`;
+        } else if (c.id.startsWith("ap:")) {
+          const v = t.aplicaciones[c.id.slice(3)];
+          const cx = x + c.ancho / 2, cy = y + 3, r = 3.2, k = 0.5523 * r;
+          if (v) {
+            const circulo = `${num(cx + r)} ${num(cy)} m ${num(cx + r)} ${num(cy + k)} ${num(cx + k)} ${num(cy + r)} ${num(cx)} ${num(cy + r)} c ${num(cx - k)} ${num(cy + r)} ${num(cx - r)} ${num(cy + k)} ${num(cx - r)} ${num(cy)} c ${num(cx - r)} ${num(cy - k)} ${num(cx - k)} ${num(cy - r)} ${num(cx)} ${num(cy - r)} c ${num(cx + k)} ${num(cy - r)} ${num(cx + r)} ${num(cy - k)} ${num(cx + r)} ${num(cy)} c`;
+            actual += v === true ? `0.12 0.12 0.12 rg ${circulo} f 0 0 0 rg\n` : `0.35 0.35 0.35 RG 0.8 w ${circulo} S\n`;
+          }
+        } else {
+          const celda = { nombre: p.nombre + (p.liquido ? " (líquido)" : ""), codigo: p.sku || "", ci: t.ci, pigmento: t.pigmento, conc: t.conc, bases: basesDe(p) }[c.id] || "";
+          const cuerpo = c.id === "pigmento" ? 9 : 9.5;
+          const s = entrar(celda, c.ancho - (c.der ? 8 : 12), cuerpo);
+          const gris = (c.id === "ci" || c.id === "pigmento") && !t.ci;
+          if (gris) actual += `${GRIS} rg\n`;
+          actual += texto(c.der ? x + c.ancho - 6 - medir(s, cuerpo) : x + 6, y, s, cuerpo);
+          if (gris) actual += "0 0 0 rg\n";
+        }
+        x += c.ancho;
+      }
+      y -= FILA;
+    });
+  }
+
+  const notas = hoja.notas || [];
+  if (notas.length) {
+    const altoNotas = 14 + notas.reduce((s, n) => s + partir(n, util, 8.5).length * 11 + 3, 0);
+    if (y - altoNotas < MARGEN + 16) nuevaPagina(false); // las notas pueden bajar hasta casi el pie
+    y -= 6;
+    actual += `0.6 0.6 0.6 RG 0.6 w ${num(MARGEN)} ${num(y + 8)} m ${num(der)} ${num(y + 8)} l S\n`;
+    y -= 8;
+    actual += `${GRIS} rg\n`;
+    for (const n of notas) { for (const l of partir(n, util, 8.5)) { actual += texto(MARGEN, y, l, 8.5); y -= 11; } y -= 3; }
+    actual += "0 0 0 rg\n";
+  }
+  paginas.push(actual);
+  return empaquetar(paginas);
+}
+
+module.exports = { armarCatalogo };

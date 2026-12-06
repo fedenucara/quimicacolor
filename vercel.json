@@ -8,6 +8,9 @@
     },
     { "source": "/lista-precios/:rubro.pdf",
       "destination": "/api/lista-precios?rubro=:rubro"
+    },
+    { "source": "/catalogo/:hoja.pdf",
+      "destination": "/api/lista-precios?catalogo=:hoja"
     }
   ],
   "redirects": [
