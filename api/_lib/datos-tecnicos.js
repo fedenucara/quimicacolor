@@ -9,6 +9,8 @@
 //   aplicaciones  pigmentos, por uso: true = habitual (punto lleno), "reservas" = posible (punto vacío)
 //                 usos: pinturas, tintas, plasticos, caucho, construccion, textil
 //   ciNombre      colorantes: nombre genérico ("Acid Blue 1"); ciNum: número de constitución (42045)
+//   mezcla        colorantes que son mezcla y no tienen C.I. propio: los componentes, sin proporciones
+//                 (["Acid Orange 7", "Acid Blue 9"]); la celda dice "Mezcla (ver nota)" y el pie los lista
 //   usos          colorantes: texto corto ("Limpieza · Tintas · Capilar")
 
 const APLICACIONES = [

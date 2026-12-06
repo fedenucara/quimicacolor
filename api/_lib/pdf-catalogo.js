@@ -16,8 +16,10 @@ function tecnico(p) {
   const extra = datosDe(p.sku);
   const ci = d.ci || extra.ci || "";
   const efecto = !ci && { Fluorescente: "Fluorescente", Perlado: "Perlado (efecto)", Fosforescente: "Fosforescente" }[p.subcategoria];
-  const colorante = extra.ciNombre ? extra.ciNombre + (extra.ciNum ? ` · ${extra.ciNum}` : "") : /mezcla/i.test(extra.clase || "") ? "Mezcla de colorantes" : "";
-  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, luz: extra.luz, calor: extra.calor, aplicaciones: extra.aplicaciones || {}, colorante, usos: extra.usos || "" };
+  // Un colorante que es mezcla no tiene Colour Index propio: la celda remite a la nota al pie, que lista de qué está hecho.
+  const mezcla = Array.isArray(extra.mezcla) && extra.mezcla.length ? extra.mezcla : null;
+  const colorante = extra.ciNombre ? extra.ciNombre + (extra.ciNum ? ` · ${extra.ciNum}` : "") : mezcla ? "Mezcla (ver nota)" : /mezcla/i.test(extra.clase || "") ? "Mezcla de colorantes" : "";
+  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, luz: extra.luz, calor: extra.calor, aplicaciones: extra.aplicaciones || {}, colorante, mezcla, usos: extra.usos || "" };
 }
 
 const basesDe = (p) => (p.skuVsl ? "Acuosa · Vaselina" : "Acuosa");
@@ -41,6 +43,7 @@ function armarCatalogo({ hoja, grupos, fecha }) {
   cols[1].ancho += util - cols.reduce((s, c) => s + c.ancho, 0); // el nombre se queda con lo que sobra
 
   const paginas = [];
+  const mezclas = []; // "Negro HB = Acid Orange 7 + Acid Blue 9", para la nota al pie
   let actual = "", y = 0;
 
   const cabeceraTabla = () => {
@@ -110,6 +113,7 @@ function armarCatalogo({ hoja, grupos, fecha }) {
       if (y < MARGEN + PIE_ALTO + 6) nuevaPagina(false);
       if (i % 2 === 1) actual += `0.955 0.955 0.955 rg ${num(MARGEN)} ${num(y - 6)} ${num(util)} ${FILA} re f 0 0 0 rg\n`;
       const t = tecnico(p);
+      if (t.mezcla) mezclas.push(`${p.nombre} = ${t.mezcla.join(" + ")}`);
       const muestra = p.sku && (MUESTRAS[p.sku] || MUESTRAS_PIGMENTOS[p.sku] || MUESTRAS_COLORANTES[p.sku]);
       let x = MARGEN;
       for (const c of cols) {
@@ -138,7 +142,8 @@ function armarCatalogo({ hoja, grupos, fecha }) {
     });
   }
 
-  const notas = hoja.notas || [];
+  const notas = [...(hoja.notas || [])];
+  if (mezclas.length) notas.push(`Mezclas: ${mezclas.join("; ")}. Se indican los componentes, no las proporciones.`);
   if (notas.length) {
     const altoNotas = 14 + notas.reduce((s, n) => s + partir(n, util, 8.5).length * 11 + 3, 0);
     if (y - altoNotas < MARGEN + 16) nuevaPagina(false); // las notas pueden bajar hasta casi el pie
