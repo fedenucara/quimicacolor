@@ -1,13 +1,337 @@
 {
+ "CB-AMA-01": {
+  "ficha": "fichas/colorante-auramina.pdf",
+  "luz": "3-4",
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de escritura y dibujo",
+   "Teñido de papel y cartón",
+   "Teñido de fibras acrílicas, cuero y seda"
+  ],
+  "ciNombre": "Basic Yellow 2",
+  "ciNum": 41000,
+  "clase": "Diarilmetano",
+  "solubilidad": "7080 g/L en agua fría"
+ },
+ "CR-AZU-01": {
+  "ficha": "fichas/colorante-azul-475.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Teñido y estampado de fibras celulósicas",
+   "Tintas acuosas",
+   "Coloración de productos de limpieza"
+  ],
+  "ciNombre": "Reactive Blue 19",
+  "ciNum": 61200,
+  "clase": "Antraquinona (vinilsulfona)",
+  "solubilidad": "80 g/L en agua fría"
+ },
+ "CA-AZU-01": {
+  "ficha": "fichas/colorante-azul-vt.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Acid Blue 1",
+  "ciNum": 42045,
+  "clase": "Triarilmetano",
+  "solubilidad": "7080 g/L en agua fría"
+ },
+ "CD-AMA-01": {
+  "ficha": "fichas/colorante-directo-amarillo-pg.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Teñido de papel y cartón",
+   "Teñido de fibras celulósicas (algodón, viscosa)",
+   "Tintas acuosas"
+  ],
+  "ciNombre": "Direct Yellow 142",
+  "ciNum": null,
+  "clase": "Directo",
+  "solubilidad": "120 g/L en agua fría"
+ },
+ "CD-AZU-01": {
+  "ficha": "fichas/colorante-directo-azul-gl.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Teñido de papel y cartón",
+   "Teñido de fibras celulósicas (algodón, viscosa)",
+   "Tintas acuosas"
+  ],
+  "ciNombre": "Direct Blue 86",
+  "ciNum": 74180,
+  "clase": "Ftalocianina",
+  "solubilidad": "120 g/L en agua fría"
+ },
+ "CD-TUR-01": {
+  "ficha": "fichas/colorante-directo-turquesa-fbl.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Teñido de papel y cartón",
+   "Teñido de fibras celulósicas (algodón, viscosa)",
+   "Tintas acuosas"
+  ],
+  "ciNombre": "Direct Blue 199",
+  "ciNum": 74190,
+  "clase": "Ftalocianina",
+  "solubilidad": "80 g/L en agua fría"
+ },
+ "CA-AMA-03-LIQ": {
+  "ficha": "fichas/colorante-flal-amarillo.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Trazado y detección de pérdidas en circuitos de agua",
+   "Tintas fluorescentes",
+   "Coloración de productos de limpieza"
+  ],
+  "ciNombre": "Acid Yellow 73",
+  "ciNum": 45350,
+  "clase": "Xanteno",
+  "solubilidad": null
+ },
+ "CA-ROS-01-LIQ": {
+  "ficha": "fichas/colorante-flal-rojo.pdf",
+  "luz": null,
+  "calor": null,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Acid Red 52",
+  "ciNum": 45100,
+  "clase": "Xanteno",
+  "solubilidad": null
+ },
+ "CA-AMA-03": {
+  "ficha": "fichas/colorante-fluoresceina.pdf",
+  "luz": "2-3",
+  "calor": 300,
+  "aplicaciones": [
+   "Trazado y detección de pérdidas en circuitos de agua",
+   "Tintas y marcadores fluorescentes",
+   "Coloración de productos de limpieza y anticongelantes"
+  ],
+  "ciNombre": "Acid Yellow 73",
+  "ciNum": 45350,
+  "clase": "Xanteno",
+  "solubilidad": "500 g/L en agua fría"
+ },
+ "CG-AMA-01": {
+  "ficha": "fichas/colorante-grasa-amarillo-14.pdf",
+  "luz": 2,
+  "calor": 129,
+  "aplicaciones": [
+   "Hidrocarburos, combustibles y aceites minerales",
+   "Ceras, grasas, velas y betunes",
+   "Barnices, lacas y resinas",
+   "Jabones, estireno y humos de color"
+  ],
+  "ciNombre": "Solvent Yellow 14",
+  "ciNum": 12055,
+  "clase": "Monoazoico (solvente)",
+  "solubilidad": "Insoluble en benceno"
+ },
+ "CG-AMA-02": {
+  "ficha": "fichas/colorante-grasa-amarillo-56.pdf",
+  "luz": 2,
+  "calor": 168,
+  "aplicaciones": [
+   "Hidrocarburos, combustibles y aceites minerales",
+   "Ceras, grasas, velas y betunes",
+   "Barnices, lacas y resinas"
+  ],
+  "ciNombre": "Solvent Yellow 56",
+  "ciNum": 11021,
+  "clase": "Monoazoico (solvente)",
+  "solubilidad": "Insoluble en tolueno"
+ },
+ "CG-AZU-01": {
+  "ficha": "fichas/colorante-grasa-azul-35.pdf",
+  "luz": 2,
+  "calor": 190,
+  "aplicaciones": [
+   "Hidrocarburos, combustibles y aceites minerales",
+   "Ceras, grasas, velas y betunes",
+   "Barnices, lacas y resinas"
+  ],
+  "ciNombre": "Solvent Blue 36",
+  "ciNum": 61551,
+  "clase": "Antraquinona (solvente)",
+  "solubilidad": "Soluble en"
+ },
+ "CG-NEG-01": {
+  "ficha": "fichas/colorante-grasa-negro-hb.pdf",
+  "luz": null,
+  "calor": null,
+  "aplicaciones": [
+   "Hidrocarburos, combustibles y aceites minerales",
+   "Ceras, grasas, velas y betunes",
+   "Barnices, lacas y resinas",
+   "Betunes y pomadas para calzado"
+  ],
+  "ciNombre": null,
+  "ciNum": null,
+  "clase": "Mezcla de colorantes",
+  "solubilidad": "Soluble en"
+ },
+ "CG-ROJ-01": {
+  "ficha": "fichas/colorante-grasa-rojo-24.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Hidrocarburos, combustibles y aceites minerales",
+   "Ceras, grasas, velas y betunes",
+   "Barnices, lacas y resinas"
+  ],
+  "ciNombre": "Solvent Red 24",
+  "ciNum": 26105,
+  "clase": "Disazoico (solvente)",
+  "solubilidad": "Soluble en"
+ },
+ "CA-NAR-01": {
+  "ficha": "fichas/colorante-naranja-rgl.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Sunset Yellow",
+  "ciNum": 15985,
+  "clase": "Monoazoico",
+  "solubilidad": "7080 g/L en agua fría"
+ },
+ "CA-ROS-01": {
+  "ficha": "fichas/colorante-rodamina-acida-b.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Acid Red 52",
+  "ciNum": 45100,
+  "clase": "Xanteno",
+  "solubilidad": "120 g/L en agua fría"
+ },
+ "CB-ROS-01": {
+  "ficha": "fichas/colorante-rodamina-b.pdf",
+  "luz": "3-4",
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de escritura y dibujo",
+   "Teñido de papel, cuero, seda y fibras acrílicas",
+   "Pinturas y espirales"
+  ],
+  "ciNombre": "Basic Violet 10",
+  "ciNum": 45170,
+  "clase": "Xanteno",
+  "solubilidad": "7080 g/L en agua fría"
+ },
+ "CA-ROJ-01": {
+  "ficha": "fichas/colorante-rojo-punzo.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Acid Red 18",
+  "ciNum": 16255,
+  "clase": "Monoazoico",
+  "solubilidad": "120 g/L en agua fría"
+ },
+ "CA-AMA-01": {
+  "ficha": "fichas/colorante-tartracina-xx.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Acid Yellow 23",
+  "ciNum": 19140,
+  "clase": "Monoazoico (pirazolona)",
+  "solubilidad": "120 g/L en agua fría"
+ },
+ "CA-AMA-01-40L": {
+  "ficha": "fichas/colorante-tartracina-xx40l.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Acid Yellow 23",
+  "ciNum": 19140,
+  "clase": "Monoazoico (pirazolona)",
+  "solubilidad": null
+ },
+ "CR-TUR-01": {
+  "ficha": "fichas/colorante-turquesa-g.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Teñido y estampado de fibras celulósicas",
+   "Tintas acuosas",
+   "Coloración de productos de limpieza"
+  ],
+  "ciNombre": "Reactive Blue 21",
+  "ciNum": 74460,
+  "clase": "Ftalocianina",
+  "solubilidad": "7080 g/L en agua fría"
+ },
+ "CA-VER-02": {
+  "ficha": "fichas/colorante-verde-v333.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Acid Green 16",
+  "ciNum": 44025,
+  "clase": "Triarilmetano",
+  "solubilidad": "7080 g/L en agua fría"
+ },
+ "CA-VER-01": {
+  "ficha": "fichas/colorante-verde-vul.pdf",
+  "luz": 2,
+  "calor": 145,
+  "aplicaciones": [
+   "Tintas de impresión, escritura y dibujo",
+   "Coloración capilar",
+   "Coloración de productos de limpieza y detergentes"
+  ],
+  "ciNombre": "Acid Green 16",
+  "ciNum": 44025,
+  "clase": "Triarilmetano",
+  "solubilidad": "7080 g/L en agua fría"
+ },
  "DA-AMA-01": {
   "ficha": "fichas/disp-amarillo-10g.pdf",
   "luz": 7,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-AMA-02": {
@@ -15,10 +339,10 @@
   "luz": 5,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-AMA-03": {
@@ -26,10 +350,10 @@
   "luz": 8,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-AMA-04": {
@@ -37,10 +361,10 @@
   "luz": 7,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-AZU-01": {
@@ -48,10 +372,10 @@
   "luz": 5,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-AZU-02": {
@@ -59,10 +383,10 @@
   "luz": 5,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-BLA-01": {
@@ -70,10 +394,10 @@
   "luz": 7,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-NAR-01": {
@@ -81,10 +405,10 @@
   "luz": 7,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-NAR-02": {
@@ -92,10 +416,10 @@
   "luz": 7,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-NEG-01": {
@@ -103,10 +427,10 @@
   "luz": 8,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-ROJ-01": {
@@ -114,10 +438,10 @@
   "luz": 5,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-ROJ-04": {
@@ -125,9 +449,9 @@
   "luz": 5,
   "calor": null,
   "aplicaciones": [
-   "Pinturasdeinteriores",
-   "Estampacióntextil",
-   "Pinturaartística"
+   "Pinturas de interiores",
+   "Estampación textil",
+   "Pintura artística"
   ]
  },
  "DA-ROJ-07": {
@@ -135,10 +459,10 @@
   "luz": 7,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-ROJ-02": {
@@ -146,9 +470,9 @@
   "luz": 4,
   "calor": null,
   "aplicaciones": [
-   "Tintasflexográficasbaseagua",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel,cuerosyagroquímicos"
+   "Tintas flexográficas base agua",
+   "Estampación textil y pintura artística",
+   "Encapado de papel, cueros y agroquímicos"
   ]
  },
  "DA-ROS-01": {
@@ -156,10 +480,10 @@
   "luz": 7,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "DA-VER-01": {
@@ -167,10 +491,10 @@
   "luz": 7,
   "calor": null,
   "aplicaciones": [
-   "Entonadodepinturasallátexybaseagua",
-   "Tintasacuosasyflexográficas",
-   "Estampacióntextilypinturaartística",
-   "Encapadodepapel"
+   "Entonado de pinturas al látex y base agua",
+   "Tintas acuosas y flexográficas",
+   "Estampación textil y pintura artística",
+   "Encapado de papel"
   ]
  },
  "PG-AMA-02": {
@@ -178,10 +502,10 @@
   "luz": 6,
   "calor": 230,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-AZU-01": {
@@ -189,10 +513,10 @@
   "luz": 7,
   "calor": 180,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-AZU-03": {
@@ -200,10 +524,10 @@
   "luz": 7,
   "calor": 200,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PP-100": {
@@ -211,10 +535,10 @@
   "luz": null,
   "calor": null,
   "aplicaciones": [
-   "Pinturasdecorativas,artísticasyautomotrices",
-   "Tintasdeimpresiónyserigrafía",
-   "Plásticosymasterbatch",
-   "Recubrimientos,papelymanualidades"
+   "Pinturas decorativas, artísticas y automotrices",
+   "Tintas de impresión y serigrafía",
+   "Plásticos y masterbatch",
+   "Recubrimientos, papel y manualidades"
   ]
  },
  "PP-163": {
@@ -222,10 +546,10 @@
   "luz": null,
   "calor": null,
   "aplicaciones": [
-   "Pinturasdecorativas,artísticasyautomotrices",
-   "Tintasdeimpresiónyserigrafía",
-   "Plásticosymasterbatch",
-   "Recubrimientos,papelymanualidades"
+   "Pinturas decorativas, artísticas y automotrices",
+   "Tintas de impresión y serigrafía",
+   "Plásticos y masterbatch",
+   "Recubrimientos, papel y manualidades"
   ]
  },
  "PP-300": {
@@ -233,10 +557,10 @@
   "luz": null,
   "calor": null,
   "aplicaciones": [
-   "Pinturasdecorativas,artísticasyautomotrices",
-   "Tintasdeimpresiónyserigrafía",
-   "Plásticosymasterbatch",
-   "Recubrimientos,papelymanualidades"
+   "Pinturas decorativas, artísticas y automotrices",
+   "Tintas de impresión y serigrafía",
+   "Plásticos y masterbatch",
+   "Recubrimientos, papel y manualidades"
   ]
  },
  "PP-303": {
@@ -244,10 +568,10 @@
   "luz": null,
   "calor": null,
   "aplicaciones": [
-   "Pinturasdecorativas,artísticasyautomotrices",
-   "Tintasdeimpresiónyserigrafía",
-   "Plásticosymasterbatch",
-   "Recubrimientos,papelymanualidades"
+   "Pinturas decorativas, artísticas y automotrices",
+   "Tintas de impresión y serigrafía",
+   "Plásticos y masterbatch",
+   "Recubrimientos, papel y manualidades"
   ]
  },
  "PP-502": {
@@ -255,10 +579,10 @@
   "luz": null,
   "calor": null,
   "aplicaciones": [
-   "Pinturasdecorativas,artísticasyautomotrices",
-   "Tintasdeimpresiónyserigrafía",
-   "Plásticosymasterbatch",
-   "Recubrimientos,papelymanualidades"
+   "Pinturas decorativas, artísticas y automotrices",
+   "Tintas de impresión y serigrafía",
+   "Plásticos y masterbatch",
+   "Recubrimientos, papel y manualidades"
   ]
  },
  "PP-504": {
@@ -266,10 +590,10 @@
   "luz": null,
   "calor": null,
   "aplicaciones": [
-   "Pinturasdecorativas,artísticasyautomotrices",
-   "Tintasdeimpresiónyserigrafía",
-   "Plásticosymasterbatch",
-   "Recubrimientos,papelymanualidades"
+   "Pinturas decorativas, artísticas y automotrices",
+   "Tintas de impresión y serigrafía",
+   "Plásticos y masterbatch",
+   "Recubrimientos, papel y manualidades"
   ]
  },
  "PG-ROJ-06": {
@@ -277,10 +601,10 @@
   "luz": 8,
   "calor": 250,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-ROS-01": {
@@ -288,10 +612,10 @@
   "luz": 8,
   "calor": 250,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-ROJ-01": {
@@ -299,10 +623,10 @@
   "luz": 5,
   "calor": 140,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-ROJ-04": {
@@ -310,10 +634,10 @@
   "luz": 4,
   "calor": 180,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-ROJ-05": {
@@ -321,10 +645,10 @@
   "luz": 7,
   "calor": 230,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-ROJ-02": {
@@ -332,10 +656,10 @@
   "luz": 5,
   "calor": 140,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-VER-01": {
@@ -343,10 +667,10 @@
   "luz": 7,
   "calor": 280,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  },
  "PG-VIO-01": {
@@ -354,10 +678,10 @@
   "luz": 7,
   "calor": 200,
   "aplicaciones": [
-   "Tintasbasesolventeybaseagua",
-   "Pinturasbaseagua",
-   "Plásticosycaucho",
-   "Artículosdelibreríayrecubrimientosdeimpresión"
+   "Tintas base solvente y base agua",
+   "Pinturas base agua",
+   "Plásticos y caucho",
+   "Artículos de librería y recubrimientos de impresión"
   ]
  }
 }

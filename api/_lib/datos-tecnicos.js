@@ -1,12 +1,15 @@
 // Datos técnicos que no están en productos-data.js, por SKU: el Colour Index
-// de los pigmentos en polvo y sus aplicaciones. Los completa Fede con la
-// planilla "Pigmentos - CI y aplicaciones" (sistema/planilla-pigmentos.mjs).
+// de los pigmentos en polvo y sus aplicaciones, y lo que falte de los
+// colorantes. Los completa Fede con las planillas de sistema/planilla-pigmentos.mjs
+// y sistema/planilla-colorantes.mjs.
 //
 //   ci            Colour Index ("PY3"); null si es pigmento de efecto (perlado, fluo, fosforescente)
 //   luz           solidez a la luz, escala de lana azul 1–8 (si no está, se toma de la ficha técnica)
 //   calor         estabilidad al calor en °C (ídem)
-//   aplicaciones  por uso: true = habitual (punto lleno), "reservas" = posible (punto vacío)
+//   aplicaciones  pigmentos, por uso: true = habitual (punto lleno), "reservas" = posible (punto vacío)
 //                 usos: pinturas, tintas, plasticos, caucho, construccion, textil
+//   ciNombre      colorantes: nombre genérico ("Acid Blue 1"); ciNum: número de constitución (42045)
+//   usos          colorantes: texto corto ("Limpieza · Tintas · Capilar")
 
 const APLICACIONES = [
   { id: "pinturas", titulo: "Pint." },
@@ -50,14 +53,70 @@ const MUESTRAS_PIGMENTOS = {
   "PF-ROJ-01": "#FC040B", "PF-ROS-01": "#FC0E8A", "PF-VER-01": "#94F502", "PF-VIO-01": "#C50BAA",
 };
 
+// Color de muestra de cada colorante: el del cuadrado de su ficha técnica (el tono en solución, no el
+// polvo: la Rodamina en polvo es verde). Los que no tienen ficha van a mano, a partir de la foto.
+const MUESTRAS_COLORANTES = {
+  // de la ficha
+  "CA-AMA-01": "#F5C800", "CA-AMA-01-40L": "#F2C200", "CA-AMA-03": "#E8D200", "CA-AMA-03-LIQ": "#D9E021", "CA-AZU-01": "#1E5FD0",
+  "CA-NAR-01": "#F2761D", "CA-ROJ-01": "#D7192D", "CA-ROS-01": "#E0218A", "CA-ROS-01-LIQ": "#E5207F", "CA-VER-01": "#1E9E5A", "CA-VER-02": "#1E9E5A",
+  "CB-AMA-01": "#F2D31B", "CB-ROS-01": "#E8247E", "CR-AZU-01": "#1D47B8", "CR-TUR-01": "#0E8FA8",
+  "CD-AMA-01": "#F7D117", "CD-AZU-01": "#1F4FA8", "CD-TUR-01": "#0F8FB5",
+  "CG-AMA-01": "#F28A1B", "CG-AMA-02": "#F2C21B", "CG-AZU-01": "#1E3F9E", "CG-NEG-01": "#1B1B1F", "CG-ROJ-01": "#C81E1E",
+  // a mano
+  "CA-AZU-04": "#2448C0", "CA-NEG-01": "#1E1E22", "CA-NEG-02": "#232323", "CA-PAR-02": "#8A4A1A", "CA-VIO-01": "#6A2BB5",
+  "CA-AMA-03-100L": "#E0DA10", "CA-VER-05-LIQ": "#5FC81E", "CA-AZU-01-40L": "#1E5FD0", "CA-ROJ-01-40L": "#D7192D", "CA-VER-01-40L": "#1E9E5A", "CA-VIO-01-40L": "#6A2BB5",
+  "CR-ROJ-01": "#D81E3C", "CR-AMA-01": "#F2CC1B", "CR-NAR-01": "#F07A1E", "CR-VER-01": "#22B35A",
+  "CB-AZU-02": "#1E4FB8", "CB-AZU-01": "#2A2EA8", "CB-NAR-01": "#F0701E", "CB-NEG-01": "#1C1C20", "CB-ROJ-01": "#DC1E28", "CB-VER-01": "#1FA87A", "CB-VIO-01": "#7A22B8", "CB-NEG-02": "#202024",
+  "CG-PAR-01": "#6E3A1A", "CG-VER-01": "#5A7A24", "CD-AZU-01-LIQ": "#1F4FA8",
+};
+
+// Usos de un colorante, resumidos desde los renglones de "Aplicaciones" de su ficha (en este orden).
+const USOS = [
+  [/limpieza|detergente/, "Limpieza"],
+  [/anticongelante/, "Anticong."],
+  [/tinta|marcador/, "Tintas"],
+  [/papel|cart[oó]n/, "Papel"],
+  [/fibra|estampado|textil|seda|lana|algod[oó]n/, "Textil"],
+  [/cuero/, "Cuero"],
+  [/capilar/, "Capilar"],
+  [/trazado|p[eé]rdidas/, "Trazador"],
+  [/hidrocarburo|combustible|aceite/, "Combustibles"],
+  [/cera|vela|grasa/, "Ceras"],
+  [/barniz|laca|resina/, "Barnices"],
+  [/pomada/, "Betunes"], // sólo cuando es un renglón propio ("betunes y pomadas para calzado"); "ceras, grasas, velas y betunes" ya cuenta como Ceras
+  [/jab[oó]n/, "Jabones"],
+  [/pintura/, "Pinturas"],
+];
+function usosDe(lineas) {
+  const t = (lineas || []).join(" ").toLowerCase();
+  return USOS.filter(([re]) => re.test(t)).map(([, nombre]) => nombre).join(" · ");
+}
+
 // Lo que sale de las fichas técnicas (fichas/*.pdf): solidez a la luz (1–8), estabilidad al calor (°C),
-// aplicaciones. Lo genera sistema/datos-de-fichas.mjs; se vuelve a correr cuando cambia una ficha.
+// aplicaciones y, en colorantes, Colour Index (nombre y número), clase y solubilidad.
+// Lo genera sistema/datos-de-fichas.mjs; se vuelve a correr cuando cambia una ficha.
 const FICHAS = require("./datos-fichas.json");
+
+// Un colorante líquido sin ficha propia (Azul VT40L, Fluoresceína Liq., Azul GL-D) es el mismo colorante
+// que su polvo: hereda la ficha del SKU base.
+const skuBase = (sku) => sku.replace(/-(40L|LIQ|100L)$/, "");
 
 /** Datos técnicos de un SKU: lo cargado a mano en DATOS pisa lo de la ficha. */
 function datosDe(sku) {
-  const f = FICHAS[sku] || {};
-  return { luz: f.luz ?? null, calor: f.calor ?? null, ...(DATOS[sku] || {}) };
+  const propia = FICHAS[sku];
+  // Si el líquido tiene ficha propia pero le falta un dato (Rojo BAL 2000 sin solidez), lo toma del polvo.
+  const conDato = Object.fromEntries(Object.entries(propia || {}).filter(([, v]) => v != null && !(Array.isArray(v) && v.length === 0)));
+  const f = { ...(FICHAS[skuBase(sku)] || {}), ...conDato };
+  return {
+    luz: f.luz ?? null,
+    calor: f.calor ?? null,
+    ciNombre: f.ciNombre ?? null,
+    ciNum: f.ciNum ?? null,
+    clase: f.clase ?? null,
+    usos: usosDe(f.aplicaciones),
+    heredado: !propia && !!FICHAS[skuBase(sku)],
+    ...(DATOS[sku] || {}),
+  };
 }
 
-module.exports = { DATOS, APLICACIONES, MUESTRAS_PIGMENTOS, FICHAS, nombreCi, datosDe };
+module.exports = { DATOS, APLICACIONES, MUESTRAS_PIGMENTOS, MUESTRAS_COLORANTES, FICHAS, nombreCi, usosDe, datosDe };

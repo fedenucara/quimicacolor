@@ -7,7 +7,7 @@
 // pigmento, concentración, bases o la grilla de aplicaciones con puntos.
 
 const { colourIndex, MUESTRAS } = require("./catalogo");
-const { APLICACIONES, MUESTRAS_PIGMENTOS, nombreCi, datosDe } = require("./datos-tecnicos");
+const { APLICACIONES, MUESTRAS_PIGMENTOS, MUESTRAS_COLORANTES, nombreCi, datosDe } = require("./datos-tecnicos");
 const { QC, LOGO, ANCHO, ALTO, MARGEN, FILA, PIE_ALTO, GRIS, AZUL, medir, texto, textoDer, entrar, partir, num, rgb, empaquetar } = require("./pdf-base");
 
 /** Colour Index y concentración de un producto: de la descripción (dispersiones) o de datos-tecnicos.js (pigmentos). */
@@ -16,7 +16,8 @@ function tecnico(p) {
   const extra = datosDe(p.sku);
   const ci = d.ci || extra.ci || "";
   const efecto = !ci && { Fluorescente: "Fluorescente", Perlado: "Perlado (efecto)", Fosforescente: "Fosforescente" }[p.subcategoria];
-  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, luz: extra.luz, calor: extra.calor, aplicaciones: extra.aplicaciones || {} };
+  const colorante = extra.ciNombre ? extra.ciNombre + (extra.ciNum ? ` · ${extra.ciNum}` : "") : /mezcla/i.test(extra.clase || "") ? "Mezcla de colorantes" : "";
+  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, luz: extra.luz, calor: extra.calor, aplicaciones: extra.aplicaciones || {}, colorante, usos: extra.usos || "" };
 }
 
 const basesDe = (p) => (p.skuVsl ? "Acuosa · Vaselina" : "Acuosa");
@@ -25,14 +26,17 @@ function armarCatalogo({ hoja, grupos, fecha }) {
   const util = ANCHO - 2 * MARGEN;
   const der = MARGEN + util;
   const pide = (c) => hoja.columnas.includes(c);
+  const ancho = (id, base) => (hoja.anchos || {})[id] ?? base; // la hoja puede fijar anchos propios
 
-  const cols = [{ id: "muestra", titulo: "", ancho: 22 }, { id: "nombre", titulo: "Producto", ancho: 100 }, { id: "codigo", titulo: "Código", ancho: pide("aplicaciones") ? 66 : 70 }];
+  const cols = [{ id: "muestra", titulo: "", ancho: 22 }, { id: "nombre", titulo: "Producto", ancho: 100 }, { id: "codigo", titulo: "Código", ancho: ancho("codigo", pide("aplicaciones") ? 66 : 70) }];
   if (pide("ci")) cols.push({ id: "ci", titulo: "C.I.", ancho: pide("aplicaciones") ? 46 : 54 });
-  if (pide("pigmento")) cols.push({ id: "pigmento", titulo: "Pigmento", ancho: 106 });
+  if (pide("pigmento")) cols.push({ id: "pigmento", titulo: "Pigmento", ancho: 106, cuerpo: 9 });
+  if (pide("colorante")) cols.push({ id: "colorante", titulo: "Colour Index · C.I. N°", ancho: ancho("colorante", 112), cuerpo: 8.5 });
   if (pide("conc")) cols.push({ id: "conc", titulo: "Conc.", ancho: 42, der: true });
-  if (pide("luz")) cols.push({ id: "luz", titulo: "Luz 1-8", ancho: pide("aplicaciones") ? 40 : 46, centro: true, chico: pide("aplicaciones") });
+  if (pide("luz")) cols.push({ id: "luz", titulo: "Luz 1-8", ancho: ancho("luz", pide("aplicaciones") ? 40 : 46), centro: true, chico: pide("aplicaciones") || !!hoja.anchos });
   if (pide("calor")) cols.push({ id: "calor", titulo: "Calor °C", ancho: 44, centro: true, chico: true });
   if (pide("bases")) cols.push({ id: "bases", titulo: "Bases", ancho: 90 });
+  if (pide("usos")) cols.push({ id: "usos", titulo: "Usos principales", ancho: ancho("usos", 160), cuerpo: 8 });
   if (pide("aplicaciones")) for (const a of APLICACIONES) cols.push({ id: "ap:" + a.id, titulo: a.titulo, ancho: 34, centro: true, chico: true });
   cols[1].ancho += util - cols.reduce((s, c) => s + c.ancho, 0); // el nombre se queda con lo que sobra
 
@@ -100,12 +104,13 @@ function armarCatalogo({ hoja, grupos, fecha }) {
     actual += `${AZUL} rg\n` + texto(MARGEN + 6, y, titulo, 10, true) + "0 0 0 rg\n";
     actual += `0.75 0.75 0.75 RG 0.5 w ${num(MARGEN)} ${num(y - 5)} m ${num(der)} ${num(y - 5)} l S\n`;
     y -= FILA;
+    const soloLiquidos = grupo.items.every((p) => p.liquido); // en un grupo de líquidos no hace falta aclararlo en cada renglón
 
     grupo.items.forEach((p, i) => {
       if (y < MARGEN + PIE_ALTO + 6) nuevaPagina(false);
       if (i % 2 === 1) actual += `0.955 0.955 0.955 rg ${num(MARGEN)} ${num(y - 6)} ${num(util)} ${FILA} re f 0 0 0 rg\n`;
       const t = tecnico(p);
-      const muestra = p.sku && (MUESTRAS[p.sku] || MUESTRAS_PIGMENTOS[p.sku]);
+      const muestra = p.sku && (MUESTRAS[p.sku] || MUESTRAS_PIGMENTOS[p.sku] || MUESTRAS_COLORANTES[p.sku]);
       let x = MARGEN;
       for (const c of cols) {
         if (c.id === "muestra") {
@@ -119,8 +124,8 @@ function armarCatalogo({ hoja, grupos, fecha }) {
             actual += v === true ? `0.12 0.12 0.12 rg ${circulo} f 0 0 0 rg\n` : `0.35 0.35 0.35 RG 0.8 w ${circulo} S\n`;
           }
         } else {
-          const celda = { nombre: p.nombre + (p.liquido ? " (líquido)" : ""), codigo: p.sku || "", ci: t.ci, pigmento: t.pigmento, conc: t.conc, luz: t.luz, calor: t.calor, bases: basesDe(p) }[c.id] ?? "";
-          const cuerpo = c.id === "pigmento" ? 9 : 9.5;
+          const celda = { nombre: p.nombre + (p.liquido && !soloLiquidos ? " (líquido)" : ""), codigo: p.sku || "", ci: t.ci, pigmento: t.pigmento, colorante: t.colorante, conc: t.conc, luz: t.luz, calor: t.calor, bases: basesDe(p), usos: t.usos }[c.id] ?? "";
+          const cuerpo = c.cuerpo || 9.5;
           const s = entrar(String(celda), c.ancho - (c.der ? 8 : 12), cuerpo);
           const gris = (c.id === "ci" || c.id === "pigmento") && !t.ci;
           if (gris) actual += `${GRIS} rg\n`;

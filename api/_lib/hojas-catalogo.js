@@ -3,9 +3,12 @@
 //
 //   categorias   qué categorías del catálogo entran
 //   columnas     "ci" (Colour Index), "pigmento" (nombre del C.I., ej. Pigment Yellow 3),
+//                "colorante" (nombre y número del C.I. de un colorante: Acid Blue 1 · 42045),
 //                "conc" (concentración de la pasta), "bases" (acuosa / vaselina),
 //                "luz" (solidez a la luz 1–8), "calor" (estabilidad al calor, °C),
+//                "usos" (texto corto con los usos principales, de la ficha técnica),
 //                "aplicaciones" (grilla con puntos: pinturas, tintas, plásticos, caucho, construcción, textil)
+//   anchos       (opcional) ancho en puntos de alguna columna, por id (codigo, colorante, luz, usos)
 //   titulos      (opcional) título de cada grupo por subcategoría
 //   borrador     (opcional) true: no aparece en /listas, pero la URL funciona
 //   intro        texto corto debajo del título
@@ -39,6 +42,21 @@ const HOJAS = [
     notas: [
       "Luz: solidez a la luz en escala de lana azul (1 a 8, 8 es la máxima). Calor: temperatura máxima de proceso. Valores orientativos de las fichas técnicas; no son especificación de lote.",
       "Los perlados, fluorescentes y fosforescentes no tienen Colour Index: son pigmentos de efecto.",
+      "Ficha técnica de cada producto en quimicacolor.com.ar/productos. Muestras y lista de precios a pedido.",
+    ],
+  },
+  {
+    id: "colorantes",
+    nombre: "Colorantes",
+    descripcion: "Ácidos, básicos, reactivos, directos y a la grasa: Colour Index, solidez a la luz y usos principales.",
+    categorias: ["colorantes"],
+    columnas: ["colorante", "luz", "usos"],
+    anchos: { codigo: 88, colorante: 112, luz: 30, usos: 166 },
+    titulos: { "Ácidos": "Colorantes ácidos", Reactivos: "Colorantes reactivos", "Básicos": "Colorantes básicos", "A la Grasa": "Colorantes a la grasa (solubles en solventes)", Directos: "Colorantes directos", Otros: "Líquidos listos para dosificar" },
+    borrador: true,
+    intro: "Colorantes en polvo solubles en agua (ácidos, básicos, reactivos y directos) y a la grasa (solubles en solventes, aceites y ceras), más la línea de líquidos listos para dosificar. Alta concentración: en productos de limpieza, 100 g rinden unos 2.000 litros según el tono.",
+    notas: [
+      "Colour Index: nombre genérico del colorante y su número de constitución (C.I. N°). Luz: solidez a la luz (1 a 8, 8 es la máxima), valor orientativo de la ficha técnica. Usos: los principales; consultá por otros.",
       "Ficha técnica de cada producto en quimicacolor.com.ar/productos. Muestras y lista de precios a pedido.",
     ],
   },
