@@ -3,13 +3,15 @@
 // planilla "Pigmentos - CI y aplicaciones" (sistema/planilla-pigmentos.mjs).
 //
 //   ci            Colour Index ("PY3"); null si es pigmento de efecto (perlado, fluo, fosforescente)
+//   luz           solidez a la luz, escala de lana azul 1–8 (si no está, se toma de la ficha técnica)
+//   calor         estabilidad al calor en °C (ídem)
 //   aplicaciones  por uso: true = habitual (punto lleno), "reservas" = posible (punto vacío)
 //                 usos: pinturas, tintas, plasticos, caucho, construccion, textil
 
 const APLICACIONES = [
-  { id: "pinturas", titulo: "Pinturas" },
+  { id: "pinturas", titulo: "Pint." },
   { id: "tintas", titulo: "Tintas" },
-  { id: "plasticos", titulo: "Plásticos" },
+  { id: "plasticos", titulo: "Plást." },
   { id: "caucho", titulo: "Caucho" },
   { id: "construccion", titulo: "Constr." },
   { id: "textil", titulo: "Textil" },
@@ -48,4 +50,14 @@ const MUESTRAS_PIGMENTOS = {
   "PF-ROJ-01": "#FC040B", "PF-ROS-01": "#FC0E8A", "PF-VER-01": "#94F502", "PF-VIO-01": "#C50BAA",
 };
 
-module.exports = { DATOS, APLICACIONES, MUESTRAS_PIGMENTOS, nombreCi, datosDe: (sku) => DATOS[sku] || {} };
+// Lo que sale de las fichas técnicas (fichas/*.pdf): solidez a la luz (1–8), estabilidad al calor (°C),
+// aplicaciones. Lo genera sistema/datos-de-fichas.mjs; se vuelve a correr cuando cambia una ficha.
+const FICHAS = require("./datos-fichas.json");
+
+/** Datos técnicos de un SKU: lo cargado a mano en DATOS pisa lo de la ficha. */
+function datosDe(sku) {
+  const f = FICHAS[sku] || {};
+  return { luz: f.luz ?? null, calor: f.calor ?? null, ...(DATOS[sku] || {}) };
+}
+
+module.exports = { DATOS, APLICACIONES, MUESTRAS_PIGMENTOS, FICHAS, nombreCi, datosDe };

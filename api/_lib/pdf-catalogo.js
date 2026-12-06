@@ -16,7 +16,7 @@ function tecnico(p) {
   const extra = datosDe(p.sku);
   const ci = d.ci || extra.ci || "";
   const efecto = !ci && { Fluorescente: "Fluorescente", Perlado: "Perlado (efecto)", Fosforescente: "Fosforescente" }[p.subcategoria];
-  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, aplicaciones: extra.aplicaciones || {} };
+  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, luz: extra.luz, calor: extra.calor, aplicaciones: extra.aplicaciones || {} };
 }
 
 const basesDe = (p) => (p.skuVsl ? "Acuosa · Vaselina" : "Acuosa");
@@ -26,13 +26,15 @@ function armarCatalogo({ hoja, grupos, fecha }) {
   const der = MARGEN + util;
   const pide = (c) => hoja.columnas.includes(c);
 
-  const cols = [{ id: "muestra", titulo: "", ancho: 22 }, { id: "nombre", titulo: "Producto", ancho: 100 }, { id: "codigo", titulo: "Código", ancho: 70 }];
-  if (pide("ci")) cols.push({ id: "ci", titulo: "C.I.", ancho: 54 });
+  const cols = [{ id: "muestra", titulo: "", ancho: 22 }, { id: "nombre", titulo: "Producto", ancho: 100 }, { id: "codigo", titulo: "Código", ancho: pide("aplicaciones") ? 66 : 70 }];
+  if (pide("ci")) cols.push({ id: "ci", titulo: "C.I.", ancho: pide("aplicaciones") ? 46 : 54 });
   if (pide("pigmento")) cols.push({ id: "pigmento", titulo: "Pigmento", ancho: 106 });
   if (pide("conc")) cols.push({ id: "conc", titulo: "Conc.", ancho: 42, der: true });
-  if (pide("bases")) cols.push({ id: "bases", titulo: "Bases", ancho: 96 });
-  if (pide("aplicaciones")) for (const a of APLICACIONES) cols.push({ id: "ap:" + a.id, titulo: a.titulo, ancho: 42, centro: true });
-  cols[1].ancho += util - cols.reduce((s, c) => s + c.ancho, 0);
+  if (pide("luz")) cols.push({ id: "luz", titulo: "Luz 1-8", ancho: pide("aplicaciones") ? 40 : 46, centro: true, chico: pide("aplicaciones") });
+  if (pide("calor")) cols.push({ id: "calor", titulo: "Calor °C", ancho: 44, centro: true, chico: true });
+  if (pide("bases")) cols.push({ id: "bases", titulo: "Bases", ancho: 90 });
+  if (pide("aplicaciones")) for (const a of APLICACIONES) cols.push({ id: "ap:" + a.id, titulo: a.titulo, ancho: 34, centro: true, chico: true });
+  cols[1].ancho += util - cols.reduce((s, c) => s + c.ancho, 0); // el nombre se queda con lo que sobra
 
   const paginas = [];
   let actual = "", y = 0;
@@ -42,8 +44,8 @@ function armarCatalogo({ hoja, grupos, fecha }) {
     let x = MARGEN;
     for (const c of cols) {
       if (c.titulo) {
-        const w = medir(c.titulo, 8.5, true);
-        actual += texto(c.der ? x + c.ancho - 6 - w : c.centro ? x + (c.ancho - w) / 2 : x + 6, y, c.titulo, 8.5, true);
+        const cuerpo = c.chico ? 7.5 : 8.5, w = medir(c.titulo, cuerpo, true);
+        actual += texto(c.der ? x + c.ancho - 6 - w : c.centro ? x + (c.ancho - w) / 2 : x + 6, y, c.titulo, cuerpo, true);
       }
       x += c.ancho;
     }
@@ -117,12 +119,12 @@ function armarCatalogo({ hoja, grupos, fecha }) {
             actual += v === true ? `0.12 0.12 0.12 rg ${circulo} f 0 0 0 rg\n` : `0.35 0.35 0.35 RG 0.8 w ${circulo} S\n`;
           }
         } else {
-          const celda = { nombre: p.nombre + (p.liquido ? " (líquido)" : ""), codigo: p.sku || "", ci: t.ci, pigmento: t.pigmento, conc: t.conc, bases: basesDe(p) }[c.id] || "";
+          const celda = { nombre: p.nombre + (p.liquido ? " (líquido)" : ""), codigo: p.sku || "", ci: t.ci, pigmento: t.pigmento, conc: t.conc, luz: t.luz, calor: t.calor, bases: basesDe(p) }[c.id] ?? "";
           const cuerpo = c.id === "pigmento" ? 9 : 9.5;
-          const s = entrar(celda, c.ancho - (c.der ? 8 : 12), cuerpo);
+          const s = entrar(String(celda), c.ancho - (c.der ? 8 : 12), cuerpo);
           const gris = (c.id === "ci" || c.id === "pigmento") && !t.ci;
           if (gris) actual += `${GRIS} rg\n`;
-          actual += texto(c.der ? x + c.ancho - 6 - medir(s, cuerpo) : x + 6, y, s, cuerpo);
+          actual += texto(c.der ? x + c.ancho - 6 - medir(s, cuerpo) : c.centro ? x + (c.ancho - medir(s, cuerpo)) / 2 : x + 6, y, s, cuerpo);
           if (gris) actual += "0 0 0 rg\n";
         }
         x += c.ancho;

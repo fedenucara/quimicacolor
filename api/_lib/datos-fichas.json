@@ -1,0 +1,363 @@
+{
+ "DA-AMA-01": {
+  "ficha": "fichas/disp-amarillo-10g.pdf",
+  "luz": 7,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-AMA-02": {
+  "ficha": "fichas/disp-amarillo-dhg.pdf",
+  "luz": 5,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-AMA-03": {
+  "ficha": "fichas/disp-amarillo-fer.pdf",
+  "luz": 8,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-AMA-04": {
+  "ficha": "fichas/disp-amarillo-g02.pdf",
+  "luz": 7,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-AZU-01": {
+  "ficha": "fichas/disp-azul-b.pdf",
+  "luz": 5,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-AZU-02": {
+  "ficha": "fichas/disp-azul-g.pdf",
+  "luz": 5,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-BLA-01": {
+  "ficha": "fichas/disp-blanco-fl.pdf",
+  "luz": 7,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-NAR-01": {
+  "ficha": "fichas/disp-naranja-2g.pdf",
+  "luz": 7,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-NAR-02": {
+  "ficha": "fichas/disp-naranja-g.pdf",
+  "luz": 7,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-NEG-01": {
+  "ficha": "fichas/disp-negro-gf.pdf",
+  "luz": 8,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-ROJ-01": {
+  "ficha": "fichas/disp-rojo-f4r.pdf",
+  "luz": 5,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-ROJ-04": {
+  "ficha": "fichas/disp-rojo-fbb.pdf",
+  "luz": 5,
+  "calor": null,
+  "aplicaciones": [
+   "Pinturasdeinteriores",
+   "Estampacióntextil",
+   "Pinturaartística"
+  ]
+ },
+ "DA-ROJ-07": {
+  "ficha": "fichas/disp-rojo-fer.pdf",
+  "luz": 7,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-ROJ-02": {
+  "ficha": "fichas/disp-rojo-fgr.pdf",
+  "luz": 4,
+  "calor": null,
+  "aplicaciones": [
+   "Tintasflexográficasbaseagua",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel,cuerosyagroquímicos"
+  ]
+ },
+ "DA-ROS-01": {
+  "ficha": "fichas/disp-rosa-e.pdf",
+  "luz": 7,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "DA-VER-01": {
+  "ficha": "fichas/disp-verde-g.pdf",
+  "luz": 7,
+  "calor": null,
+  "aplicaciones": [
+   "Entonadodepinturasallátexybaseagua",
+   "Tintasacuosasyflexográficas",
+   "Estampacióntextilypinturaartística",
+   "Encapadodepapel"
+  ]
+ },
+ "PG-AMA-02": {
+  "ficha": "fichas/pig-amarillo-3.pdf",
+  "luz": 6,
+  "calor": 230,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-AZU-01": {
+  "ficha": "fichas/pig-azul-15-0.pdf",
+  "luz": 7,
+  "calor": 180,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-AZU-03": {
+  "ficha": "fichas/pig-azul-15-3.pdf",
+  "luz": 7,
+  "calor": 200,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PP-100": {
+  "ficha": "fichas/pig-iriodin-100.pdf",
+  "luz": null,
+  "calor": null,
+  "aplicaciones": [
+   "Pinturasdecorativas,artísticasyautomotrices",
+   "Tintasdeimpresiónyserigrafía",
+   "Plásticosymasterbatch",
+   "Recubrimientos,papelymanualidades"
+  ]
+ },
+ "PP-163": {
+  "ficha": "fichas/pig-iriodin-163.pdf",
+  "luz": null,
+  "calor": null,
+  "aplicaciones": [
+   "Pinturasdecorativas,artísticasyautomotrices",
+   "Tintasdeimpresiónyserigrafía",
+   "Plásticosymasterbatch",
+   "Recubrimientos,papelymanualidades"
+  ]
+ },
+ "PP-300": {
+  "ficha": "fichas/pig-iriodin-300.pdf",
+  "luz": null,
+  "calor": null,
+  "aplicaciones": [
+   "Pinturasdecorativas,artísticasyautomotrices",
+   "Tintasdeimpresiónyserigrafía",
+   "Plásticosymasterbatch",
+   "Recubrimientos,papelymanualidades"
+  ]
+ },
+ "PP-303": {
+  "ficha": "fichas/pig-iriodin-303.pdf",
+  "luz": null,
+  "calor": null,
+  "aplicaciones": [
+   "Pinturasdecorativas,artísticasyautomotrices",
+   "Tintasdeimpresiónyserigrafía",
+   "Plásticosymasterbatch",
+   "Recubrimientos,papelymanualidades"
+  ]
+ },
+ "PP-502": {
+  "ficha": "fichas/pig-iriodin-502.pdf",
+  "luz": null,
+  "calor": null,
+  "aplicaciones": [
+   "Pinturasdecorativas,artísticasyautomotrices",
+   "Tintasdeimpresiónyserigrafía",
+   "Plásticosymasterbatch",
+   "Recubrimientos,papelymanualidades"
+  ]
+ },
+ "PP-504": {
+  "ficha": "fichas/pig-iriodin-504.pdf",
+  "luz": null,
+  "calor": null,
+  "aplicaciones": [
+   "Pinturasdecorativas,artísticasyautomotrices",
+   "Tintasdeimpresiónyserigrafía",
+   "Plásticosymasterbatch",
+   "Recubrimientos,papelymanualidades"
+  ]
+ },
+ "PG-ROJ-06": {
+  "ficha": "fichas/pig-rojo-112.pdf",
+  "luz": 8,
+  "calor": 250,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-ROS-01": {
+  "ficha": "fichas/pig-rojo-122.pdf",
+  "luz": 8,
+  "calor": 250,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-ROJ-01": {
+  "ficha": "fichas/pig-rojo-2.pdf",
+  "luz": 5,
+  "calor": 140,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-ROJ-04": {
+  "ficha": "fichas/pig-rojo-48-2.pdf",
+  "luz": 4,
+  "calor": 180,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-ROJ-05": {
+  "ficha": "fichas/pig-rojo-57-1.pdf",
+  "luz": 7,
+  "calor": 230,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-ROJ-02": {
+  "ficha": "fichas/pig-rojo-8.pdf",
+  "luz": 5,
+  "calor": 140,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-VER-01": {
+  "ficha": "fichas/pig-verde-7.pdf",
+  "luz": 7,
+  "calor": 280,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ },
+ "PG-VIO-01": {
+  "ficha": "fichas/pig-violeta-23.pdf",
+  "luz": 7,
+  "calor": 200,
+  "aplicaciones": [
+   "Tintasbasesolventeybaseagua",
+   "Pinturasbaseagua",
+   "Plásticosycaucho",
+   "Artículosdelibreríayrecubrimientosdeimpresión"
+  ]
+ }
+}
