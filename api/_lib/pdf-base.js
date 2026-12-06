@@ -56,9 +56,10 @@ const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return `${num(((n >
 const col = (arr) => arr.map(num).join(" ");
 
 
-/** Pone el pie en cada página (contacto a la izquierda, "Hoja i de n" a la derecha) y arma el archivo PDF. */
-function empaquetar(paginas) {
-  const der = ANCHO - MARGEN;
+/** Pone el pie en cada página (contacto a la izquierda, "Hoja i de n" a la derecha) y arma el archivo PDF. `apaisada`: A4 horizontal. */
+function empaquetar(paginas, { apaisada = false } = {}) {
+  const ancho = apaisada ? ALTO : ANCHO, alto = apaisada ? ANCHO : ALTO;
+  const der = ancho - MARGEN;
   const contacto = `${QC.nombre} · ${QC.lugar} · ${QC.mail} · ${QC.web} · WhatsApp ${QC.whatsapp}`;
   const conPie = paginas.map((contenido, i) => {
     const yp = MARGEN - 6;
@@ -74,7 +75,7 @@ function empaquetar(paginas) {
   const jpeg = Buffer.from(LOGO.jpegBase64, "base64").toString("latin1");
   objetos.push(`<< /Type /XObject /Subtype /Image /Width ${LOGO.ancho} /Height ${LOGO.alto} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n${jpeg}\nendstream`);
   conPie.forEach((contenido, i) => {
-    objetos.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ANCHO} ${ALTO}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 5 0 R >> >> /Contents ${PRIMERA + 1 + i * 2} 0 R >>`);
+    objetos.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ancho} ${alto}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 5 0 R >> >> /Contents ${PRIMERA + 1 + i * 2} 0 R >>`);
     objetos.push(`<< /Length ${Buffer.byteLength(contenido, "latin1")} >>\nstream\n${contenido}endstream`);
   });
   let salida = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";

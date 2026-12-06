@@ -8,7 +8,7 @@
 
 const { colourIndex, MUESTRAS } = require("./catalogo");
 const { APLICACIONES, MUESTRAS_PIGMENTOS, MUESTRAS_COLORANTES, nombreCi, datosDe } = require("./datos-tecnicos");
-const { QC, LOGO, ANCHO, ALTO, MARGEN, FILA, PIE_ALTO, GRIS, AZUL, medir, texto, textoDer, entrar, partir, num, rgb, empaquetar } = require("./pdf-base");
+const { QC, LOGO, ANCHO: A4_ANCHO, ALTO: A4_ALTO, MARGEN, FILA, PIE_ALTO, GRIS, AZUL, medir, texto, textoDer, entrar, partir, num, rgb, empaquetar } = require("./pdf-base");
 
 /** Colour Index y concentración de un producto: de la descripción (dispersiones) o de datos-tecnicos.js (pigmentos). */
 function tecnico(p) {
@@ -19,24 +19,31 @@ function tecnico(p) {
   // Un colorante que es mezcla no tiene Colour Index propio: la celda remite a la nota al pie, que lista de qué está hecho.
   const mezcla = Array.isArray(extra.mezcla) && extra.mezcla.length ? extra.mezcla : null;
   const colorante = extra.ciNombre ? extra.ciNombre + (extra.ciNum ? ` · ${extra.ciNum}` : "") : mezcla ? "Mezcla (ver nota)" : /mezcla/i.test(extra.clase || "") ? "Mezcla de colorantes" : "";
-  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, luz: extra.luz, calor: extra.calor, aplicaciones: extra.aplicaciones || {}, colorante, mezcla, usos: extra.usos || "" };
+  return { ci, pigmento: ci ? nombreCi(ci) : efecto || "", conc: d.conc, luz: extra.luz, calor: extra.calor, aplicaciones: extra.aplicaciones || {}, colorante, mezcla, clase: extra.clase || "", solub: extra.solub || "", naoh: extra.naoh, hcl: extra.hcl, usos: extra.usos || "" };
 }
 
 const basesDe = (p) => (p.skuVsl ? "Acuosa · Vaselina" : "Acuosa");
 
 function armarCatalogo({ hoja, grupos, fecha }) {
+  const apaisada = !!hoja.apaisada; // A4 horizontal cuando la hoja tiene muchas columnas (colorantes)
+  const ANCHO = apaisada ? A4_ALTO : A4_ANCHO, ALTO = apaisada ? A4_ANCHO : A4_ALTO;
   const util = ANCHO - 2 * MARGEN;
   const der = MARGEN + util;
   const pide = (c) => hoja.columnas.includes(c);
   const ancho = (id, base) => (hoja.anchos || {})[id] ?? base; // la hoja puede fijar anchos propios
+  const cuerpoDe = (id) => (hoja.cuerpos || {})[id]; // y el tamaño de letra de alguna columna
 
   const cols = [{ id: "muestra", titulo: "", ancho: 22 }, { id: "nombre", titulo: "Producto", ancho: 100 }, { id: "codigo", titulo: "Código", ancho: ancho("codigo", pide("aplicaciones") ? 66 : 70) }];
   if (pide("ci")) cols.push({ id: "ci", titulo: "C.I.", ancho: pide("aplicaciones") ? 46 : 54 });
   if (pide("pigmento")) cols.push({ id: "pigmento", titulo: "Pigmento", ancho: 106, cuerpo: 9 });
   if (pide("colorante")) cols.push({ id: "colorante", titulo: "Colour Index · C.I. N°", ancho: ancho("colorante", 112), cuerpo: 8.5 });
+  if (pide("clase")) cols.push({ id: "clase", titulo: "Clase", ancho: ancho("clase", 72), cuerpo: 8 });
   if (pide("conc")) cols.push({ id: "conc", titulo: "Conc.", ancho: 42, der: true });
+  if (pide("solub")) cols.push({ id: "solub", titulo: "Solub. g/L", ancho: ancho("solub", 46), centro: true, chico: true, cuerpo: 8.5 });
   if (pide("luz")) cols.push({ id: "luz", titulo: "Luz 1-8", ancho: ancho("luz", pide("aplicaciones") ? 40 : 46), centro: true, chico: pide("aplicaciones") || !!hoja.anchos });
-  if (pide("calor")) cols.push({ id: "calor", titulo: "Calor °C", ancho: 44, centro: true, chico: true });
+  if (pide("calor")) cols.push({ id: "calor", titulo: "Calor °C", ancho: ancho("calor", 44), centro: true, chico: true, cuerpo: cuerpoDe("calor") });
+  if (pide("naoh")) cols.push({ id: "naoh", titulo: "NaOH 5%", ancho: ancho("naoh", 40), centro: true, chico: true });
+  if (pide("hcl")) cols.push({ id: "hcl", titulo: "HCl 5%", ancho: ancho("hcl", 36), centro: true, chico: true });
   if (pide("bases")) cols.push({ id: "bases", titulo: "Bases", ancho: 90 });
   if (pide("usos")) cols.push({ id: "usos", titulo: "Usos principales", ancho: ancho("usos", 160), cuerpo: 8 });
   if (pide("aplicaciones")) for (const a of APLICACIONES) cols.push({ id: "ap:" + a.id, titulo: a.titulo, ancho: 34, centro: true, chico: true });
@@ -45,6 +52,13 @@ function armarCatalogo({ hoja, grupos, fecha }) {
   const paginas = [];
   const mezclas = []; // "Negro HB = Acid Orange 7 + Acid Blue 9", para la nota al pie
   let actual = "", y = 0;
+
+  /** Un punto centrado en (cx, cy): lleno (gris oscuro) o sólo el contorno. */
+  const punto = (cx, cy, lleno) => {
+    const r = 3.2, k = 0.5523 * r;
+    const circulo = `${num(cx + r)} ${num(cy)} m ${num(cx + r)} ${num(cy + k)} ${num(cx + k)} ${num(cy + r)} ${num(cx)} ${num(cy + r)} c ${num(cx - k)} ${num(cy + r)} ${num(cx - r)} ${num(cy + k)} ${num(cx - r)} ${num(cy)} c ${num(cx - r)} ${num(cy - k)} ${num(cx - k)} ${num(cy - r)} ${num(cx)} ${num(cy - r)} c ${num(cx + k)} ${num(cy - r)} ${num(cx + r)} ${num(cy - k)} ${num(cx + r)} ${num(cy)} c`;
+    return lleno ? `0.12 0.12 0.12 rg ${circulo} f 0 0 0 rg\n` : `0.35 0.35 0.35 RG 0.8 w ${circulo} S\n`;
+  };
 
   const cabeceraTabla = () => {
     actual += `0.12 0.12 0.12 rg ${num(MARGEN)} ${num(y - 6)} ${num(util)} ${FILA} re f 1 1 1 rg\n`;
@@ -121,14 +135,16 @@ function armarCatalogo({ hoja, grupos, fecha }) {
           // La muestra ocupa toda la celda, como en los catálogos de pigmentos.
           if (muestra) actual += `${rgb(muestra)} rg 0.6 0.6 0.6 RG 0.4 w ${num(x + 3)} ${num(y - 5)} ${num(c.ancho - 6)} ${FILA - 2} re B 0 0 0 rg\n`;
         } else if (c.id.startsWith("ap:")) {
+          // Grilla de aplicaciones: punto lleno = uso habitual, vacío = con reservas.
           const v = t.aplicaciones[c.id.slice(3)];
-          const cx = x + c.ancho / 2, cy = y + 3, r = 3.2, k = 0.5523 * r;
-          if (v) {
-            const circulo = `${num(cx + r)} ${num(cy)} m ${num(cx + r)} ${num(cy + k)} ${num(cx + k)} ${num(cy + r)} ${num(cx)} ${num(cy + r)} c ${num(cx - k)} ${num(cy + r)} ${num(cx - r)} ${num(cy + k)} ${num(cx - r)} ${num(cy)} c ${num(cx - r)} ${num(cy - k)} ${num(cx - k)} ${num(cy - r)} ${num(cx)} ${num(cy - r)} c ${num(cx + k)} ${num(cy - r)} ${num(cx + r)} ${num(cy - k)} ${num(cx + r)} ${num(cy)} c`;
-            actual += v === true ? `0.12 0.12 0.12 rg ${circulo} f 0 0 0 rg\n` : `0.35 0.35 0.35 RG 0.8 w ${circulo} S\n`;
-          }
+          if (v) actual += punto(x + c.ancho / 2, y + 3, v === true);
+        } else if (c.id === "naoh" || c.id === "hcl") {
+          // Efecto de NaOH / HCl al 5 %: punto lleno = sin cambio, vacío = cambia de color; "insol." si no se disuelve en agua.
+          const v = t[c.id];
+          if (v === "estable" || v === "vira") actual += punto(x + c.ancho / 2, y + 3, v === "estable");
+          else if (v) { const s = v === "insoluble" ? "insol." : v; actual += `${GRIS} rg\n` + texto(x + (c.ancho - medir(s, 7)) / 2, y, s, 7) + "0 0 0 rg\n"; }
         } else {
-          const celda = { nombre: p.nombre + (p.liquido && !soloLiquidos ? " (líquido)" : ""), codigo: p.sku || "", ci: t.ci, pigmento: t.pigmento, colorante: t.colorante, conc: t.conc, luz: t.luz, calor: t.calor, bases: basesDe(p), usos: t.usos }[c.id] ?? "";
+          const celda = { nombre: p.nombre + (p.liquido && !soloLiquidos ? " (líquido)" : ""), codigo: p.sku || "", ci: t.ci, pigmento: t.pigmento, colorante: t.colorante, clase: t.clase, conc: t.conc, solub: t.solub, luz: t.luz, calor: t.calor, bases: basesDe(p), usos: t.usos }[c.id] ?? "";
           const cuerpo = c.cuerpo || 9.5;
           const s = entrar(String(celda), c.ancho - (c.der ? 8 : 12), cuerpo);
           const gris = (c.id === "ci" || c.id === "pigmento") && !t.ci;
@@ -155,7 +171,7 @@ function armarCatalogo({ hoja, grupos, fecha }) {
     actual += "0 0 0 rg\n";
   }
   paginas.push(actual);
-  return empaquetar(paginas);
+  return empaquetar(paginas, { apaisada });
 }
 
 module.exports = { armarCatalogo };

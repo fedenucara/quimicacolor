@@ -11,7 +11,10 @@
   "ciNombre": "Basic Yellow 2",
   "ciNum": 41000,
   "clase": "Diarilmetano",
-  "solubilidad": "7080 g/L en agua fría"
+  "solubilidad": "70-80 g/L en agua fría",
+  "solubAgua": "70-80",
+  "naoh": "vira",
+  "hcl": null
  },
  "CR-AZU-01": {
   "ficha": "fichas/colorante-azul-475.pdf",
@@ -25,7 +28,10 @@
   "ciNombre": "Reactive Blue 19",
   "ciNum": 61200,
   "clase": "Antraquinona (vinilsulfona)",
-  "solubilidad": "80 g/L en agua fría"
+  "solubilidad": "80 g/L en agua fría",
+  "solubAgua": "80",
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CA-AZU-01": {
   "ficha": "fichas/colorante-azul-vt.pdf",
@@ -39,7 +45,10 @@
   "ciNombre": "Acid Blue 1",
   "ciNum": 42045,
   "clase": "Triarilmetano",
-  "solubilidad": "7080 g/L en agua fría"
+  "solubilidad": "70-80 g/L en agua fría",
+  "solubAgua": "70-80",
+  "naoh": "vira",
+  "hcl": null
  },
  "CD-AMA-01": {
   "ficha": "fichas/colorante-directo-amarillo-pg.pdf",
@@ -53,7 +62,10 @@
   "ciNombre": "Direct Yellow 142",
   "ciNum": null,
   "clase": "Directo",
-  "solubilidad": "120 g/L en agua fría"
+  "solubilidad": "120 g/L en agua fría",
+  "solubAgua": "120",
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CD-AZU-01": {
   "ficha": "fichas/colorante-directo-azul-gl.pdf",
@@ -67,7 +79,10 @@
   "ciNombre": "Direct Blue 86",
   "ciNum": 74180,
   "clase": "Ftalocianina",
-  "solubilidad": "120 g/L en agua fría"
+  "solubilidad": "120 g/L en agua fría",
+  "solubAgua": "120",
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CD-TUR-01": {
   "ficha": "fichas/colorante-directo-turquesa-fbl.pdf",
@@ -81,7 +96,10 @@
   "ciNombre": "Direct Blue 199",
   "ciNum": 74190,
   "clase": "Ftalocianina",
-  "solubilidad": "80 g/L en agua fría"
+  "solubilidad": "80 g/L en agua fría",
+  "solubAgua": "80",
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CA-AMA-03-LIQ": {
   "ficha": "fichas/colorante-flal-amarillo.pdf",
@@ -95,7 +113,10 @@
   "ciNombre": "Acid Yellow 73",
   "ciNum": 45350,
   "clase": "Xanteno",
-  "solubilidad": null
+  "solubilidad": null,
+  "solubAgua": null,
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CA-ROS-01-LIQ": {
   "ficha": "fichas/colorante-flal-rojo.pdf",
@@ -109,7 +130,10 @@
   "ciNombre": "Acid Red 52",
   "ciNum": 45100,
   "clase": "Xanteno",
-  "solubilidad": null
+  "solubilidad": null,
+  "solubAgua": null,
+  "naoh": null,
+  "hcl": null
  },
  "CA-AMA-03": {
   "ficha": "fichas/colorante-fluoresceina.pdf",
@@ -123,12 +147,15 @@
   "ciNombre": "Acid Yellow 73",
   "ciNum": 45350,
   "clase": "Xanteno",
-  "solubilidad": "500 g/L en agua fría"
+  "solubilidad": "500 g/L en agua fría",
+  "solubAgua": "500",
+  "naoh": "vira",
+  "hcl": "vira"
  },
  "CG-AMA-01": {
   "ficha": "fichas/colorante-grasa-amarillo-14.pdf",
   "luz": 2,
-  "calor": 129,
+  "calor": "129-140",
   "aplicaciones": [
    "Hidrocarburos, combustibles y aceites minerales",
    "Ceras, grasas, velas y betunes",
@@ -138,7 +165,10 @@
   "ciNombre": "Solvent Yellow 14",
   "ciNum": 12055,
   "clase": "Monoazoico (solvente)",
-  "solubilidad": "Insoluble en benceno"
+  "solubilidad": "Insoluble en benceno",
+  "solubAgua": null,
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CG-AMA-02": {
   "ficha": "fichas/colorante-grasa-amarillo-56.pdf",
@@ -152,7 +182,10 @@
   "ciNombre": "Solvent Yellow 56",
   "ciNum": 11021,
   "clase": "Monoazoico (solvente)",
-  "solubilidad": "Insoluble en tolueno"
+  "solubilidad": "Insoluble en tolueno",
+  "solubAgua": null,
+  "naoh": "insoluble",
+  "hcl": "insoluble"
  },
  "CG-AZU-01": {
   "ficha": "fichas/colorante-grasa-azul-35.pdf",
@@ -166,7 +199,10 @@
   "ciNombre": "Solvent Blue 36",
   "ciNum": 61551,
   "clase": "Antraquinona (solvente)",
-  "solubilidad": "Soluble en"
+  "solubilidad": "Soluble en hidrocarburos, grasas y aceites",
+  "solubAgua": null,
+  "naoh": "insoluble",
+  "hcl": "insoluble"
  },
  "CG-NEG-01": {
   "ficha": "fichas/colorante-grasa-negro-hb.pdf",
@@ -181,7 +217,10 @@
   "ciNombre": null,
   "ciNum": null,
   "clase": "Mezcla de colorantes",
-  "solubilidad": "Soluble en"
+  "solubilidad": "Soluble en hidrocarburos, grasas y aceites",
+  "solubAgua": null,
+  "naoh": null,
+  "hcl": null
  },
  "CG-ROJ-01": {
   "ficha": "fichas/colorante-grasa-rojo-24.pdf",
@@ -195,7 +234,10 @@
   "ciNombre": "Solvent Red 24",
   "ciNum": 26105,
   "clase": "Disazoico (solvente)",
-  "solubilidad": "Soluble en"
+  "solubilidad": "Soluble en hidrocarburos, grasas y aceites",
+  "solubAgua": null,
+  "naoh": "insoluble",
+  "hcl": "insoluble"
  },
  "CA-NAR-01": {
   "ficha": "fichas/colorante-naranja-rgl.pdf",
@@ -209,7 +251,10 @@
   "ciNombre": "Sunset Yellow",
   "ciNum": 15985,
   "clase": "Monoazoico",
-  "solubilidad": "7080 g/L en agua fría"
+  "solubilidad": "70-80 g/L en agua fría",
+  "solubAgua": "70-80",
+  "naoh": "vira",
+  "hcl": null
  },
  "CA-ROS-01": {
   "ficha": "fichas/colorante-rodamina-acida-b.pdf",
@@ -223,7 +268,10 @@
   "ciNombre": "Acid Red 52",
   "ciNum": 45100,
   "clase": "Xanteno",
-  "solubilidad": "120 g/L en agua fría"
+  "solubilidad": "120 g/L en agua fría",
+  "solubAgua": "120",
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CB-ROS-01": {
   "ficha": "fichas/colorante-rodamina-b.pdf",
@@ -237,7 +285,10 @@
   "ciNombre": "Basic Violet 10",
   "ciNum": 45170,
   "clase": "Xanteno",
-  "solubilidad": "7080 g/L en agua fría"
+  "solubilidad": "70-80 g/L en agua fría",
+  "solubAgua": "70-80",
+  "naoh": "vira",
+  "hcl": null
  },
  "CA-ROJ-01": {
   "ficha": "fichas/colorante-rojo-punzo.pdf",
@@ -251,7 +302,10 @@
   "ciNombre": "Acid Red 18",
   "ciNum": 16255,
   "clase": "Monoazoico",
-  "solubilidad": "120 g/L en agua fría"
+  "solubilidad": "120 g/L en agua fría",
+  "solubAgua": "120",
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CA-AMA-01": {
   "ficha": "fichas/colorante-tartracina-xx.pdf",
@@ -265,7 +319,10 @@
   "ciNombre": "Acid Yellow 23",
   "ciNum": 19140,
   "clase": "Monoazoico (pirazolona)",
-  "solubilidad": "120 g/L en agua fría"
+  "solubilidad": "120 g/L en agua fría",
+  "solubAgua": "120",
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CA-AMA-01-40L": {
   "ficha": "fichas/colorante-tartracina-xx40l.pdf",
@@ -279,7 +336,10 @@
   "ciNombre": "Acid Yellow 23",
   "ciNum": 19140,
   "clase": "Monoazoico (pirazolona)",
-  "solubilidad": null
+  "solubilidad": null,
+  "solubAgua": null,
+  "naoh": "estable",
+  "hcl": "estable"
  },
  "CR-TUR-01": {
   "ficha": "fichas/colorante-turquesa-g.pdf",
@@ -293,7 +353,10 @@
   "ciNombre": "Reactive Blue 21",
   "ciNum": 74460,
   "clase": "Ftalocianina",
-  "solubilidad": "7080 g/L en agua fría"
+  "solubilidad": "70-80 g/L en agua fría",
+  "solubAgua": "70-80",
+  "naoh": "vira",
+  "hcl": null
  },
  "CA-VER-02": {
   "ficha": "fichas/colorante-verde-v333.pdf",
@@ -307,7 +370,10 @@
   "ciNombre": "Acid Green 16",
   "ciNum": 44025,
   "clase": "Triarilmetano",
-  "solubilidad": "7080 g/L en agua fría"
+  "solubilidad": "70-80 g/L en agua fría",
+  "solubAgua": "70-80",
+  "naoh": "vira",
+  "hcl": null
  },
  "CA-VER-01": {
   "ficha": "fichas/colorante-verde-vul.pdf",
@@ -321,7 +387,10 @@
   "ciNombre": "Acid Green 16",
   "ciNum": 44025,
   "clase": "Triarilmetano",
-  "solubilidad": "7080 g/L en agua fría"
+  "solubilidad": "70-80 g/L en agua fría",
+  "solubAgua": "70-80",
+  "naoh": "vira",
+  "hcl": null
  },
  "DA-AMA-01": {
   "ficha": "fichas/disp-amarillo-10g.pdf",

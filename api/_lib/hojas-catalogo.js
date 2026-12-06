@@ -7,8 +7,12 @@
 //                "conc" (concentración de la pasta), "bases" (acuosa / vaselina),
 //                "luz" (solidez a la luz 1–8), "calor" (estabilidad al calor, °C),
 //                "usos" (texto corto con los usos principales, de la ficha técnica),
+//                "clase" (familia química), "solub" (solubilidad en agua, g/L),
+//                "naoh" y "hcl" (efecto de NaOH / HCl al 5 %: punto lleno sin cambio, vacío vira, "insol."),
 //                "aplicaciones" (grilla con puntos: pinturas, tintas, plásticos, caucho, construcción, textil)
-//   anchos       (opcional) ancho en puntos de alguna columna, por id (codigo, colorante, luz, usos)
+//   apaisada     (opcional) true: A4 horizontal, para hojas con muchas columnas
+//   cuerpos      (opcional) tamaño de letra de alguna columna, por id (ej. calor: 8.5)
+//   anchos       (opcional) ancho en puntos de alguna columna, por id (codigo, colorante, clase, solub, luz, calor, naoh, hcl, usos)
 //   titulos      (opcional) título de cada grupo por subcategoría
 //   borrador     (opcional) true: no aparece en /listas, pero la URL funciona
 //   intro        texto corto debajo del título
@@ -50,13 +54,16 @@ const HOJAS = [
     nombre: "Colorantes",
     descripcion: "Ácidos, básicos, reactivos, directos y a la grasa: Colour Index, solidez a la luz y usos principales.",
     categorias: ["colorantes"],
-    columnas: ["colorante", "luz", "usos"],
-    anchos: { codigo: 88, colorante: 112, luz: 30, usos: 166 },
+    columnas: ["colorante", "clase", "solub", "luz", "calor", "naoh", "hcl", "usos"],
+    apaisada: true,
+    anchos: { codigo: 90, colorante: 118, clase: 62, solub: 42, luz: 34, calor: 48, naoh: 40, hcl: 36, usos: 170 },
+    cuerpos: { calor: 8.5 },
     titulos: { "Ácidos": "Colorantes ácidos", Reactivos: "Colorantes reactivos", "Básicos": "Colorantes básicos", "A la Grasa": "Colorantes a la grasa (solubles en solventes)", Directos: "Colorantes directos", Otros: "Líquidos listos para dosificar" },
     borrador: true,
     intro: "Colorantes en polvo solubles en agua (ácidos, básicos, reactivos y directos) y a la grasa (solubles en solventes, aceites y ceras), más la línea de líquidos listos para dosificar. Alta concentración: en productos de limpieza, 100 g rinden unos 2.000 litros según el tono.",
     notas: [
-      "Colour Index: nombre genérico del colorante y su número de constitución (C.I. N°). Luz: solidez a la luz (1 a 8, 8 es la máxima), valor orientativo de la ficha técnica. Usos: los principales; consultá por otros.",
+      "Colour Index: nombre genérico del colorante y su número de constitución (C.I. N°). Clase: familia química. Solub.: solubilidad en agua fría, en g/L; los colorantes a la grasa no se disuelven en agua sino en solventes, grasas y aceites. Luz: solidez a la luz (1 a 8, 8 es la máxima). Calor: estabilidad térmica.",
+      "NaOH 5% y HCl 5%: comportamiento en medio alcalino y ácido. Punto lleno: sin cambio de color. Punto vacío: cambia de color (vira). \"insol.\": no se disuelve en ese medio. Usos: los principales; consultá por otros. Valores orientativos de las fichas técnicas; no son especificación de lote.",
       "Ficha técnica de cada producto en quimicacolor.com.ar/productos. Muestras y lista de precios a pedido.",
     ],
   },

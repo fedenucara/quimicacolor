@@ -12,6 +12,9 @@
 //   mezcla        colorantes que son mezcla y no tienen C.I. propio: los componentes, sin proporciones
 //                 (["Acid Orange 7", "Acid Blue 9"]); la celda dice "Mezcla (ver nota)" y el pie los lista
 //   usos          colorantes: texto corto ("Limpieza · Tintas · Capilar")
+//   clase         colorantes: familia química corta ("Monoazoico", "Xanteno"); solub: solubilidad en agua fría en g/L ("70-80")
+//   naoh, hcl     colorantes: efecto de NaOH 5 % y HCl 5 %: "estable" (sin cambio), "vira" (cambia de color) o "insoluble"
+// Lo que no se carga acá se toma de la ficha técnica (datos-fichas.json).
 
 const APLICACIONES = [
   { id: "pinturas", titulo: "Pint." },
@@ -31,7 +34,18 @@ const DATOS = {
   "PG-ROJ-05": { ci: "PR57:1" }, "PG-ROJ-06": { ci: "PR112" }, "PG-ROS-01": { ci: "PR122" },
   "PG-VER-01": { ci: "PG7" }, "PG-VIO-01": { ci: "PV23" },
   "PG-BLA-01": { ci: "PW6" }, "PG-AMA-07": { ci: "PY42" }, "PG-ROJ-07": { ci: "PR101" }, "PG-AZU-04": { ci: "PB29" },
+  // Colorantes que son mezcla (según su ficha técnica)
+  "CG-NEG-01": { mezcla: ["Solvent Yellow 56", "Solvent Red 24", "Solvent Blue 35"] },
 };
+
+/** Familia química corta para la columna del catálogo: "Monoazoico (pirazolona)" → "Monoazoico"; "Mezcla de colorantes" → "Mezcla". */
+function claseCorta(clase) {
+  if (!clase) return null;
+  const c = clase.replace(/\s*\(.*$/, "").trim();
+  if (/^mezcla/i.test(c)) return "Mezcla";
+  if (/^directo$/i.test(c)) return null; // la ficha de Amarillo PG no dice la familia química
+  return c;
+}
 
 const NOMBRES_CI = { PY: "Pigment Yellow", PO: "Pigment Orange", PR: "Pigment Red", PG: "Pigment Green", PV: "Pigment Violet", PW: "Pigment White", PB: "Pigment Blue" };
 
@@ -114,7 +128,10 @@ function datosDe(sku) {
     calor: f.calor ?? null,
     ciNombre: f.ciNombre ?? null,
     ciNum: f.ciNum ?? null,
-    clase: f.clase ?? null,
+    clase: claseCorta(f.clase),
+    solub: f.solubAgua ?? null,
+    naoh: f.naoh ?? null,
+    hcl: f.hcl ?? null,
     usos: usosDe(f.aplicaciones),
     heredado: !propia && !!FICHAS[skuBase(sku)],
     ...(DATOS[sku] || {}),
